@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Funcionários</title>
+    <title>OcupaTech - Funcionários</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header id="navbar">
         <article id="titulo">
             <h1>OcupaTech</h1>
-            <h2>Clínica Ocupacional</h2>
+            <p>Clínica Ocupacional</p>
         </article>
-        
+
         <nav>
             <a href="index.html">Início</a>
             <a href="medicos.html">Médicos</a>
@@ -24,148 +24,204 @@
     </header>
 
     <main>
-        <section>
-            <h2>Cadastro de Funcionários</h2>
+        <section id="tituloPainel">
+            <h2>Funcionários</h2>
+            <p>Gerencie os funcionários da clínica</p>
+        </section>
 
-            <form>
-                <label for="nome">Nome completo:</label>
-                <input type="text" id="nome" name="nome" required>
+        <section id="secaoDados" class="dois">
+            <article>
+                <p>Funcionários cadastrados</p>
+                <h3>14</h3>
+            </article>
 
-                <br><br>
+            <article>
+                <p>Empresas vinculadas</p>
+                <h3>4</h3>
+            </article>
+        </section>
 
-                <label for="cpf">CPF:</label>
-                <input type="text" id="cpf" name="cpf" required>
+        <section class="painel">
+            <h2>Cadastrar Funcionário</h2>
 
-                <br><br>
+            <form class="formulario">
+                <article>
+                    <label>Nome completo</label>
+                    <input type="text" id="nomeFuncionario">
+                </article>
 
-                <label for="nascimento">Data de nascimento:</label>
-                <input type="date" id="nascimento" name="nascimento">
+                <article>
+                    <label>CPF</label>
+                    <input type="text" id="cpf">
+                </article>
 
-                <br><br>
+                <article>
+                    <label>Telefone</label>
+                    <input type="text" id="telefone">
+                </article>
 
-                <label for="telefone">Telefone:</label>
-                <input type="tel" id="telefone" name="telefone">
+                <article>
+                    <label>Data de admissão</label>
+                    <input type="text" id="dataAdmissao">
+                </article>
 
-                <br><br>
+                <article>
+                    <label>Cargo</label>
+                    <input type="text" id="cargo">
+                </article>
 
-                <label for="email">E-mail:</label>
-                <input type="email" id="email" name="email">
-
-                <br><br>
-
-                <label for="empresa">Empresa:</label>
-                <input type="text" id="empresa" name="empresa" required>
-
-                <br><br>
-
-                <label for="cargo">Cargo:</label>
-                <input type="text" id="cargo" name="cargo">
-
-                <br><br>
-
-                <label for="setor">Setor:</label>
-                <input type="text" id="setor" name="setor">
-
-                <br><br>
-
-                <label for="admissao">Data de admissão:</label>
-                <input type="date" id="admissao" name="admissao">
-
-                <br><br>
-
-                <label for="exame">Tipo de exame ocupacional:</label>
-                <select id="exame" name="exame">
-                    <option value="">Selecione</option>
-                    <option value="Admissional">Admissional</option>
-                    <option value="Periódico">Periódico</option>
-                    <option value="Demissional">Demissional</option>
-                    <option value="Retorno ao trabalho">Retorno ao trabalho</option>
-                    <option value="Mudança de risco">Mudança de risco</option>
-                </select>
-
-                <br><br>
-
-                <label for="situacao">Situação:</label>
-                <select id="situacao" name="situacao">
-                    <option value="Ativo">Ativo</option>
-                    <option value="Inativo">Inativo</option>
-                </select>
-
-                <br><br>
-
-                <button type="submit">Cadastrar Funcionário</button>
-                <button type="reset">Limpar</button>
+                <article>
+                    <label>Empresa</label>
+                    <select id="empresa">
+                        <option value="1">MetalTech</option>
+                        <option value="2">AutoParts</option>
+                        <option value="3">ConstruMax</option>
+                        <option value="4">LogiBrasil</option>
+                    </select>
+                </article>
             </form>
+
+            <button id="botaocadastro" class="verTodos">
+                Cadastrar Funcionário
+            </button>
         </section>
 
-        <hr>
+        <h2 id="h2Funcionarios">Funcionários Cadastrados</h2>
 
-        <section>
-            <h2>Lista de Funcionários</h2>
+        <section class="cardsFuncionarios">
+            <article class="cardFuncionario">
+                <h4>Rafael Vieira</h4>
+                <p class="nomeEmpresa">MetalTech</p>
+                <p>CPF: 10000000001</p>
+                <p>Telefone: 19981123001</p>
+                <p>Cargo: Operador de Máquinas</p>
+                <p>Admissão: 15/03/2022</p>
+            </article>
 
-            <label for="pesquisa">Pesquisar funcionário:</label>
-            <input type="search" id="pesquisa" name="pesquisa"
-                   placeholder="Digite o nome ou CPF">
+            <article class="cardFuncionario">
+                <h4>Pedro Henrique</h4>
+                <p class="nomeEmpresa">MetalTech</p>
+                <p>CPF: 10000000002</p>
+                <p>Telefone: 19981321002</p>
+                <p>Cargo: Analista Administrativo</p>
+                <p>Admissão: 01/08/2023</p>
+            </article>
 
-            <button type="button">Pesquisar</button>
+            <article class="cardFuncionario">
+                <h4>Sophia Carolina</h4>
+                <p class="nomeEmpresa">MetalTech</p>
+                <p>CPF: 10000000003</p>
+                <p>Telefone: 19981456003</p>
+                <p>Cargo: Soldador</p>
+                <p>Admissão: 12/05/2021</p>
+            </article>
 
-            <br><br>
+            <article class="cardFuncionario">
+                <h4>Mateus Silva</h4>
+                <p class="nomeEmpresa">MetalTech</p>
+                <p>CPF: 10000000004</p>
+                <p>Telefone: 19981654004</p>
+                <p>Cargo: Auxiliar de Produção</p>
+                <p>Admissão: 10/01/2024</p>
+            </article>
 
-            <table border="1">
+            <article class="cardFuncionario">
+                <h4>Gabriel Santos</h4>
+                <p class="nomeEmpresa">AutoParts</p>
+                <p>CPF: 10000000005</p>
+                <p>Telefone: 19981000005</p>
+                <p>Cargo: Mecânico Industrial</p>
+                <p>Admissão: 20/06/2020</p>
+            </article>
 
-                <thead>
-                    <tr>
-                        <th>Nome</th>
-                        <th>CPF</th>
-                        <th>Empresa</th>
-                        <th>Cargo</th>
-                        <th>Setor</th>
-                        <th>Exame</th>
-                        <th>Situação</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
+            <article class="cardFuncionario">
+                <h4>Juliana Ferreira</h4>
+                <p class="nomeEmpresa">AutoParts</p>
+                <p>CPF: 10000000006</p>
+                <p>Telefone: 19981000006</p>
+                <p>Cargo: Supervisora de Produção</p>
+                <p>Admissão: 13/02/2023</p>
+            </article>
 
-                <tbody>
-                    <tr>
-                        <td>João da Silva</td>
-                        <td>523.434.146-57</td>
-                        <td>Empresa A</td>
-                        <td>Auxiliar</td>
-                        <td>Produção</td>
-                        <td>Periódico</td>
-                        <td>Ativo</td>
-                        <td>
-                            <button type="button">Visualizar</button>
-                            <button type="button">Editar</button>
-                            <button type="button">Excluir</button>
-                        </td>
-                    </tr>
+            <article class="cardFuncionario">
+                <h4>Pedro Martins</h4>
+                <p class="nomeEmpresa">AutoParts</p>
+                <p>CPF: 10000000007</p>
+                <p>Telefone: 19981000007</p>
+                <p>Cargo: Operador de Empilhadeira</p>
+                <p>Admissão: 18/04/2024</p>
+            </article>
 
-                    <tr>
-                        <td>Maria Oliveira</td>
-                        <td>241.157.213-28</td>
-                        <td>Empresa B</td>
-                        <td>Administrativo</td>
-                        <td>Escritório</td>
-                        <td>Admissional</td>
-                        <td>Ativo</td>
-                        <td>
-                            <button type="button">Visualizar</button>
-                            <button type="button">Editar</button>
-                            <button type="button">Excluir</button>
-                        </td>
-                    </tr>
-                </tbody>
+            <article class="cardFuncionario">
+                <h4>Camila Rodrigues</h4>
+                <p class="nomeEmpresa">AutoParts</p>
+                <p>CPF: 10000000008</p>
+                <p>Telefone: 19981000008</p>
+                <p>Cargo: Inspetora de Qualidade</p>
+                <p>Admissão: 05/09/2022</p>
+            </article>
 
-            </table>
+            <article class="cardFuncionario">
+                <h4>Bruno Ribeiro</h4>
+                <p class="nomeEmpresa">ConstruMax</p>
+                <p>CPF: 10000000009</p>
+                <p>Telefone: 19981000009</p>
+                <p>Cargo: Pedreiro</p>
+                <p>Admissão: 22/07/2021</p>
+            </article>
+
+            <article class="cardFuncionario">
+                <h4>Fernanda Lima</h4>
+                <p class="nomeEmpresa">ConstruMax</p>
+                <p>CPF: 10000000010</p>
+                <p>Telefone: 19981000010</p>
+                <p>Cargo: Engenheira Civil</p>
+                <p>Admissão: 08/11/2023</p>
+            </article>
+
+            <article class="cardFuncionario">
+                <h4>Matheus Gomes</h4>
+                <p class="nomeEmpresa">ConstruMax</p>
+                <p>CPF: 10000000011</p>
+                <p>Telefone: 19981000011</p>
+                <p>Cargo: Eletricista</p>
+                <p>Admissão: 15/01/2025</p>
+            </article>
+
+            <article class="cardFuncionario">
+                <h4>Amanda Souza</h4>
+                <p class="nomeEmpresa">ConstruMax</p>
+                <p>CPF: 10000000012</p>
+                <p>Telefone: 19981000012</p>
+                <p>Cargo: Técnica de Segurança do Trabalho</p>
+                <p>Admissão: 03/06/2024</p>
+            </article>
+
+            <article class="cardFuncionario">
+                <h4>Diego Pereira</h4>
+                <p class="nomeEmpresa">LogiBrasil</p>
+                <p>CPF: 10000000013</p>
+                <p>Telefone: 19981000013</p>
+                <p>Cargo: Motorista</p>
+                <p>Admissão: 19/10/2020</p>
+            </article>
+
+            <article class="cardFuncionario">
+                <h4>Felipe Barbosa</h4>
+                <p class="nomeEmpresa">LogiBrasil</p>
+                <p>CPF: 10000000015</p>
+                <p>Telefone: 19981000015</p>
+                <p>Cargo: Conferente</p>
+                <p>Admissão: 25/05/2023</p>
+            </article>
         </section>
-
     </main>
 
     <footer>
-        <p>Clínica de Saúde Ocupacional - Gestão de Funcionários</p>
+        <p>&copy Clínica de Saúde Ocupacional - Gestão de Funcionários</p>
+        <p>Feito Por: OcupaTech</p>
     </footer>
 
+    <script src="funcionarios.js"></script>
 </body>
 </html>

@@ -1,18 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Médicos</title>
+    <title>OcupaTech - Médicos</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <section id="navbar">
+    <header id="navbar">
         <article id="titulo">
             <h1>OcupaTech</h1>
-            <h2>Clínica Ocupacional</h2>
+            <p>Clínica Ocupacional</p>
         </article>
 
         <nav>
@@ -23,60 +21,161 @@
             <a href="exames.html">Exames</a>
             <a href="atendimentos.html">Atendimentos</a>
         </nav>
-    </section>
+    </header>
 
     <main>
-        <section>
+        <section id="tituloPainel">
+            <h2>Médicos</h2>
+            <p>Gerencie os médicos da clínica</p>
+        </section>
+
+        <section id="secaoDados" class="tres">
             <article>
-                <h2>Nossa Equipe Médica</h2>
-                <p>Conheça os profissionais responsáveis pela saúde e segurança dos trabalhadores atendidos pela OcupaTech.</p>
+                <p>Médicos cadastrados</p>
+                <h3>10</h3>
             </article>
 
-            <section id="cards-medicos">
+            <article>
+                <p>Médicos ativos</p>
+                <h3 id="totalAtivos">8</h3>
+            </article>
 
-                <article class="card-medico">
-                    <img src="imagens/medico1.jpg" alt="Foto do Dr. Mateus Silva de Oliveira" width="200">
+            <article>
+                <p>Médicos inativos</p>
+                <h3 id="totalInativos">2</h3>
+            </article>
+        </section>
 
-                    <h3>Dr. Mateus Silva de Oliveira</h3>
-                    <p>Idade: 17 anos</p>
-                    <p>Especialidade: Medicina do Trabalho</p>
-                    <p>CRM: 123456</p>
-                    <p>Atuação: Exames de sangue, urina e nutrientes.</p>
+        <section class="painel">
+            <h2>Cadastrar Médico</h2>
+
+            <form class="formulario">
+                <article>
+                    <label>Nome</label>
+                    <input type="text" id="nomeMedico">
                 </article>
 
-                <article class="card-medico">
-                    <img src="imagens/medica1.jpg" alt="Foto da Dra. Sophia Carolina" width="200">
-
-                    <h3>Dra. Sophia Carolina</h3>
-                    <p>Idade: 16 anos</p>
-                    <p>Especialidade: Medicina do Trabalho</p>
-                    <p>CRM: 234567</p>
-                    <p>Atuação: Avaliações clínicas e exames ocupacionais.</p>
+                <article>
+                    <label>CPF</label>
+                    <input type="text" id="cpf">
                 </article>
 
-                <article class="card-medico">
-                    <img src="imagens/medico2.jpg" alt="Foto do Dr. Rafael Antony" width="200">
-
-                    <h3>Dr. Rafael Antony</h3>
-                    <p>Idade: 16 anos</p>
-                    <p>Especialidade: Clínica Médica</p>
-                    <p>CRM: 345678</p>
-                    <p>Atuação: Consultas e avaliações de saúde dos trabalhadores.</p>
+                <article>
+                    <label>CRM</label>
+                    <input type="text" id="crm">
                 </article>
 
-                <article class="card-medico">
-                    <img src="imagens/medica2.jpg" alt="Foto da Dr. Pedro Henrique" width="200">
-
-                    <h3>Dr. Pedro Henrique</h3>
-                    <p>Idade: 16 anos</p>
-                    <p>Especialidade: Medicina do Trabalho</p>
-                    <p>CRM: 456789</p>
-                    <p>Atuação: Exames admissionais e retorno ao trabalho.</p>
+                <article>
+                    <label>Telefone</label>
+                    <input type="text" id="telefone">
                 </article>
+            </form>
 
-            </section>
+            <button id="botaocadastro" class="verTodos">
+                Cadastrar Médico
+            </button>
+        </section>
+
+        <h2 id="h2Medicos">Médicos Cadastrados</h2>
+
+        <section class="cardsMedicos">
+            <article class="cardMedico">
+                <h4>Ricardo Mendes</h4>
+                <p>CRM: SP100001</p>
+                <p>CPF: 20000000001</p>
+                <p>Telefone: 19982000001</p>
+                <p class="situacaoMedico">Ativo</p>
+                <button class="botaoAtiva">Desativar</button>
+            </article>
+
+            <article class="cardMedico">
+                <h4>Patricia Almeida</h4>
+                <p>CRM: SP100002</p>
+                <p>CPF: 20000000002</p>
+                <p>Telefone: 19982000002</p>
+                <p class="situacaoMedico">Ativo</p>
+                <button class="botaoAtiva">Desativar</button>
+            </article>
+
+            <article class="cardMedico">
+                <h4>Eduardo Ribeiro</h4>
+                <p>CRM: SP100003</p>
+                <p>CPF: 20000000003</p>
+                <p>Telefone: 19982000003</p>
+                <p class="situacaoMedico">Ativo</p>
+                <button class="botaoAtiva">Desativar</button>
+            </article>
+
+            <article class="cardMedico">
+                <h4>Renata Carvalho</h4>
+                <p>CRM: SP100004</p>
+                <p>CPF: 20000000004</p>
+                <p>Telefone: 19982000004</p>
+                <p class="situacaoMedico">Ativo</p>
+                <button class="botaoAtiva">Desativar</button>
+            </article>
+
+            <article class="cardMedico">
+                <h4>Marcelo Fernandes</h4>
+                <p>CRM: SP100005</p>
+                <p>CPF: 20000000005</p>
+                <p>Telefone: 19982000005</p>
+                <p class="situacaoMedico">Ativo</p>
+                <button class="botaoAtiva">Desativar</button>
+            </article>
+
+            <article class="cardMedico">
+                <h4>Cristina Martins</h4>
+                <p>CRM: SP100006</p>
+                <p>CPF: 20000000006</p>
+                <p>Telefone: 19982000006</p>
+                <p class="situacaoMedico">Ativo</p>
+                <button class="botaoAtiva">Desativar</button>
+            </article>
+
+            <article class="cardMedico">
+                <h4>Andre Moreira</h4>
+                <p>CRM: SP100007</p>
+                <p>CPF: 20000000007</p>
+                <p>Telefone: 19982000007</p>
+                <p class="situacaoMedico">Ativo</p>
+                <button class="botaoAtiva">Desativar</button>
+            </article>
+
+            <article class="cardMedico">
+                <h4>Daniela Gomes</h4>
+                <p>CRM: SP100008</p>
+                <p>CPF: 20000000008</p>
+                <p>Telefone: 19982000008</p>
+                <p class="situacaoMedico">Ativo</p>
+                <button class="botaoAtiva">Desativar</button>
+            </article>
+
+            <article class="cardMedico">
+                <h4>Roberto Azevedo</h4>
+                <p>CRM: SP100009</p>
+                <p>CPF: 20000000009</p>
+                <p>Telefone: 19982000009</p>
+                <p class="situacaoMedico medicoInativo">Inativo</p>
+                <button class="botaoAtiva">Ativar</button>
+            </article>
+
+            <article class="cardMedico">
+                <h4>Luciana Cardoso</h4>
+                <p>CRM: SP100010</p>
+                <p>CPF: 20000000010</p>
+                <p>Telefone: 19982000010</p>
+                <p class="situacaoMedico medicoInativo">Inativo</p>
+                <button class="botaoAtiva">Ativar</button>
+            </article>
         </section>
     </main>
 
+    <footer>
+        <p>&copy Clínica de Saúde Ocupacional - Gestão de Funcionários</p>
+        <p>Feito Por: OcupaTech</p>
+    </footer>
+
+    <script src="medicos.js"></script>
 </body>
 </html>

@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Empresas</title>
+    <title>OcupaTech - Empresas</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header id="navbar">
         <article id="titulo">
             <h1>OcupaTech</h1>
-            <h2>Clínica Ocupacional</h2>
+            <p>Clínica Ocupacional</p>
         </article>
+
         <nav>
             <a href="index.html">Início</a>
             <a href="medicos.html">Médicos</a>
@@ -22,8 +23,97 @@
         </nav>
     </header>
 
+    <main>
+        <section id="tituloPainel">
+            <h2>Empresas</h2>
+            <p>Gerencie as empresas da clínica</p>
+        </section>
+
+        <section id="secaoDados" class="tres">
+            <article>
+                <p>Empresas cadastradas</p>
+                <h3>4</h3>
+            </article>
+            <article>
+                <p>Empresas ativas</p>
+                <h3>3</h3>
+            </article>
+            <article>
+                <p>Empresas inativas</p>
+                <h3>1</h3>
+            </article>
+        </section>
+
+        <section class="painel">
+            <h2>Cadastrar Empresa</h2>
+            <form class="formulario">
+                <article>
+                    <label>Nome da empresa</label>
+                    <input type="text" id="nomeEmpresa" >
+                </article>
+
+                <article>
+                    <label>Razão social</label>
+                    <input type="text" id="razaoSocial">
+                </article>
+
+                <article>
+                    <label>CNPJ</label>
+                    <input type="text" id="cnpj">
+                </article>
+
+                <article>
+                    <label>Telefone</label>
+                    <input type="text" id="telefone">
+                </article>
+
+                <article>
+                    <label>Situação (Ativa / Inativa)</label>
+                    <input type="text" id="situacao">
+                </article>
+            </form>
+
+            <button id="botaocadastro" class="verTodos">
+                Cadastrar Empresa
+            </button>
+        </section>
+
+        <section class="cardsEmpresas">
+            <article class="cardEmpresa">
+                <h4>MetalTech</h4>
+                <p>CNPJ: 12.345.678/0001-90</p>
+                <p>Telefone: 19987654321</p>
+                <p class="empresaAtiva">Ativa</p>
+            </article>
+
+            <article class="cardEmpresa">
+                <h4>AutoParts</h4>
+                <p>CNPJ: 23.456.789/0001-81</p>
+                <p>Telefone: 19976543210</p>
+                <p class="empresaAtiva">Ativa</p>
+            </article>
+
+            <article class="cardEmpresa">
+                <h4>ConstruMax</h4>
+                <p>CNPJ: 34.567.890/0001-72</p>
+                <p>Telefone: 19965432109</p>
+                <p class="empresaAtiva">Ativa</p>
+            </article>
+
+            <article class="cardEmpresa">
+                <h4>LogiBrasil</h4>
+                <p>CNPJ: 45.678.901/0001-63</p>
+                <p>Telefone: 19954321098</p>
+                <p class="empresaInativa">Inativa</p>
+            </article>
+        </section>
+    </main>
+
     <footer>
-        <p>Clínica de Saúde Ocupacional - Gestão de Funcionários</p>
+        <p>&copy Clínica de Saúde Ocupacional - Gestão de Funcionários</p>
+        <p>Feito Por: OcupaTech</p>
     </footer>
+
+    <script src="empresa.js"></script>
 </body>
 </html>

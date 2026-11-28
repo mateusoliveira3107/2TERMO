@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,9 +10,9 @@
     <header id="navbar">
         <article id="titulo">
             <h1>OcupaTech</h1>
-            <h2>Clínica Ocupacional</h2>
+            <p>Clínica Ocupacional</p>
         </article>
-        
+
         <nav>
             <a href="index.html">Início</a>
             <a href="medicos.html">Médicos</a>
@@ -22,84 +22,122 @@
             <a href="atendimentos.html">Atendimentos</a>
         </nav>
     </header>
-    
+
     <main>
         <section id="tituloPainel">
-            <h2>Painel OcupaTech</h2>
-            <p>Visão Geral Clínica Médica</p>
+            <h2>Visão Geral</h2>
+            <p>Veja os registros da clínica ocupacional</p>
         </section>
-        
+
         <section id="secaoDados">
             <article>
-                <h3>2</h3>
-                <p>Médicos</p>
+                <p>Médicos cadastrados</p>
+                <h3>10</h3>
             </article>
 
             <article>
-                <h3>120</h3>
-                <p>Funcionários Cadastrados</p>
-            </article>
-            
-            <article>
+                <p>Funcionários cadastrados</p>
                 <h3>14</h3>
-                <p>Empresas Parceiras</p>
             </article>
 
             <article>
-                <h3>80</h3>
-                <p>Exames Realizados (mês)</p>
+                <p>Empresas cadastradas</p>
+                <h3>4</h3>
+            </article>
+
+            <article>
+                <p>Exames cadastrados</p>
+                <h3>14</h3>
             </article>
         </section>
 
         <section id="atendimentosHoje">
             <article>
-                <h2>Atendimentos de Hoje</h3>
+                <h2>Atendimentos</h2>
+
+                <section class="cabecalhoTabela">
+                    <p>Funcionário</p>
+                    <p>Empresa</p>
+                    <p>Status</p>
+                </section>
+
+                <section class="linhaTabela">
+                    <p>Pedro Martins</p>
+                    <p>AutoParts</p>
+                    <p>Em andamento</p>
+                </section>
+
+                <section class="linhaTabela">
+                    <p>Camila Rodrigues</p>
+                    <p>AutoParts</p>
+                    <p>Em andamento</p>
+                </section>
+
+                <section class="linhaTabela">
+                    <p>Diego Pereira</p>
+                    <p>LogiBrasil</p>
+                    <p>Concluído</p>
+                </section>
+
+                <section class="linhaTabela">
+                    <p>Bruno Ribeiro</p>
+                    <p>ConstruMax</p>
+                    <p>Não iniciado</p>
+                </section>
+
+                <a class="verTodos" href="atendimentos.html">
+                    Ver todos os atendimentos
+                </a>
+            </article>
+
+            <article id="resumo">
+                <h2>Resumo dos atendimentos</h2>
 
                 <section>
-                    <p>08:00</p>
-                    <p>João Benedito</p>
-                    <p>Empresa Faurecia</p>
-                    <p>Admissional</p>
+                    <p>Total de atendimentos</p>
+                    <strong>15</strong>
                 </section>
+
                 <section>
-                    <p>09:30</p>
-                    <p>Maria Oliveira</p>
-                    <p>Empresa Faurecia</p>
-                    <p>Periódico</p>
+                    <p>Concluídos</p>
+                    <strong>7</strong>
                 </section>
+
                 <section>
-                    <p>11:00</p>
-                    <p>Pedro Mendes</p>
-                    <p>Empresa Zaccaria</p>
-                    <p>Periódico</p>
+                    <p>Em andamento</p>
+                    <strong>2</strong>
                 </section>
+
                 <section>
-                    <p>17:30</p>
-                    <p>Ricardo Souza</p>
-                    <p>Empresa Zaccaria</p>
-                    <p>Admissional</p>
+                    <p>Não iniciados</p>
+                    <strong>4</strong>
+                </section>
+
+                <section>
+                    <p>Cancelados</p>
+                    <strong>2</strong>
                 </section>
             </article>
 
-            <article id="alertas">
-                <h2>Alertas / Pendências</h2>
-            </article>
         </section>
 
         <section id="atalhos">
             <h2>Atalhos Rápidos</h2>
+
             <article>
                 <a href="medicos.html">Cadastrar Médico</a>
-                <a href="medicos.html">Registrar Funcionário</a>
-                <a href="medicos.html">Registrar Empresa</a>
-                <a href="medicos.html">Registrar Exame</a>
-                <a href="medicos.html">Registrar Atendimento</a>
+                <a href="funcionarios.html">Novo Funcionário</a>
+                <a href="empresas.html">Nova Empresa</a>
+                <a href="exames.html">Novo Exame</a>
+                <a href="atendimentos.html">Novo Atendimento</a>
             </article>
         </section>
     </main>
 
+
     <footer>
-        <p>Clínica de Saúde Ocupacional - Gestão de Funcionários</p>
+        <p>&copy Clínica de Saúde Ocupacional - Gestão de Funcionários</p>
+        <p>Feito Por: OcupaTech</p>
     </footer>
 </body>
 </html>

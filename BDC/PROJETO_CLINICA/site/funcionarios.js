@@ -1,0 +1,28 @@
+const botaoEnviar = document.getElementById('botaocadastro');
+const inputs = [
+    document.getElementById('nomeFuncionario'),
+    document.getElementById('cpf'),
+    document.getElementById('telefone'),
+    document.getElementById('dataAdmissao'),
+    document.getElementById('cargo')
+]
+
+botaoEnviar.addEventListener("click", function() {
+    let temCampoVazio = false;
+
+    for (let input of inputs) {
+        if (input.value === "") {
+            temCampoVazio = true;
+            break;
+        }
+    }
+
+    if (temCampoVazio === false) {
+        for (let input of inputs) {
+            input.value = ""
+        };
+        alert("Funcionario Cadastrada");
+    } else {
+        alert("Preencha todos os campos");
+    };
+});

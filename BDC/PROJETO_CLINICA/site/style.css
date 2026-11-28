@@ -1,42 +1,52 @@
-* {
-    box-sizing: border-box;
+:root {
+  --branco: white;
+  --cinza-muito-claro: #e8eeee;
+  --cinza-claro: #e0e8e8;
+  --cinza-medio: #cfd6d6;
+  --verde-agua-claro: #2EC4B6;
+  --verde-agua-claro-2: #139b94a2;
+  --verde-escuro: #087f78;
+  --verde-bem-escuro-1: #153e43;
+  --verde-bem-escuro-2: #0c2b30;
+  --azul-claro: #17839e;
+  --azul-escuro: #0e6079;
+  --cor-da-sombra: #055f5950;
+  --cor-da-linha: #005c6859;
 }
 
 body {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: rgb(194, 194, 194);
+    background: linear-gradient(280deg,#f5feff, #d5e4e3, #cbdfdd, #b2cddd);
     display: grid;
-    grid-template-columns: 320px 1fr;
-    min-height: 100vh;
+    grid-template-columns: 340px minmax(0, 1fr);
 }
 
 #navbar {
-    position: sticky;
+    position: fixed;
     top: 0;
-    height: 100vh;
-    background-color: white;
-    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(90deg,rgb(233, 255, 252), rgb(244, 255, 254), var(--branco));
+    box-shadow: 6px 0 10px var(--cor-da-sombra);
+    height: 100%;
+    width: 340px;
 }
 
 #navbar #titulo {
-    color: white;
+    color: var(--branco);
     font-family: Verdana, Geneva, Tahoma, sans-serif;
-    background: linear-gradient(#14b1a1, #19b8a8, #34c7b8);
+    background: linear-gradient(#21b7c2, #2eb4be, #2ebac4);
     font-weight: bolder;
-    padding: 25px 20px;
+    padding: 25px 30px;
 }
 
 #navbar #titulo h1 {
     margin: 0;
-    font-size: 32px;
+    font-size: 34px;
 }
 
-#navbar #titulo h2 {
-    margin: 5px 0 0 0;
-    font-size: 20px;
-    font-weight: normal;
+#navbar #titulo p {
+    font-size: 18px;
 }
 
 #navbar nav {
@@ -44,38 +54,42 @@ body {
     flex-direction: column;
     margin-top: 20px;
     gap: 20px;
-    padding: 0 15px;
+    padding: 0 20px;
 }
 
 #navbar nav a {
     text-decoration: none;
-    color: #414141;
-    font-size: 20px;
-    padding: 12px 15px;
+    color: var(--verde-bem-escuro-2);
+    font-size: 18px;
+    padding: 15px;
     border-radius: 10px;
-    transition: all 0.1s ease;
+    transition: all 0.2s ease;
 }
 
 #navbar nav a:hover {
-    color: white;
-    background-color: #2EC4B6;
+    color: var(--branco);
+    background-color: var(--verde-agua-claro);
 }
 
 main {
-    padding: 30px;
+    padding: 35px;
     display: flex;
     flex-direction: column;
     gap: 25px;
+    grid-column: 2;
+min-width: 0;
 }
 
 #tituloPainel h2 {
-    font-size: 44px;
+    font-size: 38px;
     margin: 0;
-    color: rgb(0, 68, 85);
+    color: var(--verde-bem-escuro-2);
 }
 
 #tituloPainel p {
-    font-size: 22px;
+    margin: 10px 0 0;
+    color: var(--verde-bem-escuro-1);
+    font-size: 18px;
 }
 
 #secaoDados {
@@ -84,40 +98,96 @@ main {
     gap: 15px;
 }
 
-#secaoDados h3 {
-    font-size: 32px;
-    margin-bottom: 0;
-    margin-top: 10px;
-    color: rgb(0, 68, 85);
-}
-
 #secaoDados article {
-    background-color: white;
-    padding: 10px 30px;
-    border-radius: 15px;
+    background-color: var(--branco);
+    padding: 22px;
+    border-radius: 12px;
+    border: solid 2.3px var(--verde-agua-claro-2);
+    box-shadow: 2px 4px 10px var(--cor-da-sombra);
 }
 
-#atendimentosHoje h2 {
-    margin-left: 20px;
+#secaoDados article p {
+    font-size: 16px;
+    margin: 0;
 }
 
-#atendimentosHoje article {
-    border-radius: 15px;
-    background-color: white;
-    padding: 20px;
-    width: 70%;
+#secaoDados h3 {
+    font-size: 36px;
+    color: var(--verde-bem-escuro-1);
+    margin: 12px 0 0;
 }
 
-#atendimentosHoje article section {
-    display: flex;
-    justify-content: space-around;
-    font-size: 18px;
-    gap: 30px;
+.cabecalhoTabela, .linhaTabela {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-bottom: solid 2px var(--cor-da-linha);
+    font-size: 14px;
+}
+
+.cabecalhoTabela {
+    background-color: var(--cinza-medio);
+    color: var(--verde-bem-escuro-2);
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.cabecalhoTabela p, .linhaTabela p {
+    margin: 3px;
 }
 
 #atendimentosHoje {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+#atendimentosHoje article {
+    background-color: var(--branco);
+    padding: 24px;
+    border-radius: 12px;
+    border: solid 2.3px var(--verde-agua-claro-2);
+    box-shadow: 2px 4px 10px var(--cor-da-sombra);
+}
+
+main h2 {
+    font-size: 21px;
+    color: var(--verde-bem-escuro-1);
+    margin-top: 0;
+}
+
+.verTodos {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: var(--branco);
+    border-radius: 10px;
+    padding: 15px;
+    background-color: var(--azul-claro);
+    transition: all 0.2s ease;
+}
+
+.verTodos:hover {
+    background-color: var(--azul-escuro);
+    transform: translateY(1px);
+}
+
+#resumo section {
     display: flex;
-    gap: 15px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: solid 2px var(--cor-da-linha);
+    font-size: 14px;
+    margin: 2.5px;
+    padding: 0 5px;
+}
+
+#resumo strong {
+    color: var(--verde-escuro);
+    font-size: 20px;
 }
 
 #atalhos article {
@@ -127,11 +197,260 @@ main {
 }
 
 #atalhos a {
-    font-size: 18px;
+    padding: 20px 12px;
     text-align: center;
-    padding: 30px;
-    background-color: #14b1a1;
-    border-radius: 15px;
-    color: white;
+    background-color: var(--branco);
+    color: #0a4e5a;
+    border: 2.3px solid #237494c2;
+    border-radius: 10px;
+    font-size: 18px;
     text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 2px 4px 10px var(--cor-da-sombra);
+}
+
+#atalhos a:hover {
+    background-color: #087f78;
+    transform: translateY(2px);
+    color: var(--branco);
+}
+
+
+/* Empresas */
+#secaoDados {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.painel {
+    background-color: var(--branco);
+    padding: 24px;
+    border-radius: 12px;
+    border: solid 2.3px var(--verde-agua-claro-2);
+    box-shadow: 2px 4px 10px var(--cor-da-sombra);
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.formulario article {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formulario input, .formulario select {
+    padding: 12px;
+    border: 1px solid var(--cinza-medio);
+    border-radius: 6px;
+    background-color: var(--branco);
+    font-size: 14px;
+    font-family: inherit;
+    min-width: 0;
+}
+
+.botaoCadastro {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background-color: var(--azul-claro);
+    color: var(--branco);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#botaocadastro {
+    border: none;
+    font-size: 14px;
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+.botaoCadastro:hover {
+    background-color: var(--azul-escuro);
+}
+
+.cardsEmpresas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+#h2Funcionarios, #h2Medicos {
+    margin: 0;
+}
+.cardsFuncionarios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.cardsMedicos {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.cardEmpresa, .cardFuncionario, .cardMedico {
+    background-color: var(--branco);
+    border: 2.3px solid var(--verde-agua-claro-2);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 2px 4px 10px var(--cor-da-sombra);
+}
+
+.cardEmpresa h4, .cardFuncionario h4, .cardMedico h4 {
+    color: var(--verde-bem-escuro-1);
+    margin-top: 0;
+    font-size: 22px;
+    margin-left: 10px;
+}
+
+.cardEmpresa p, .cardFuncionario p, .cardMedico p {
+    font-size: 16px;
+    margin-left: 10px;
+}
+
+/* medicos */
+
+.botaoAtiva {
+    background-color: rgb(185, 4, 4);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: all 0.2s ease;
+    box-shadow: 2px 4px 5px rgba(0, 0, 0, 0.5);
+    width: 100px;
+}
+
+.botaoAtiva:hover {
+    background-color: rgb(138, 6, 6);
+    transform: translateY(2px);
+    box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+
+/* funcionários */
+
+#secaoDados.dois {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+footer {
+    background: linear-gradient(150deg,#227aacef, #2783b9e3, #3595ccef);
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+    grid-column: 2;
+}
+footer p {
+    margin: 4px;
+    color: white;
+    font-weight: 1000;
+}
+
+@media (max-width: 1200px) {
+    #secaoDados {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #atendimentosHoje {
+        grid-template-columns: 1fr;
+    }
+
+    #atalhos article {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #secaoDados, #secaoDados.tres {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #atendimentosHoje {
+        grid-template-columns: 1fr;
+    }
+
+    #atalhos article {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+    body {
+        grid-template-columns: 280px 1fr;
+    }
+    
+    #navbar {
+        width: 280px;
+    }
+    #navbar #titulo h1 {
+        margin: 0;
+        font-size: 34px;
+    }
+
+    .cardsFuncionarios, .cardsEmpresas, .cardsMedicos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 765px) {
+    body {
+        display: block;
+    }
+
+    #navbar {
+        position: static;
+        height: auto;
+        width: auto;
+    }
+
+    #navbar #titulo {
+        text-align: center;
+    }
+
+    #navbar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin: 0;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    #secaoDados, #secaoDados.tres {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .painel {
+        min-width: 0;
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    #secaoDados.dois {
+        grid-template-columns:1fr;
+    }
+
+    #atendimentosHoje {
+        grid-template-columns: 1fr;
+    }
+
+    #atalhos article {
+        grid-template-columns: 1fr;
+    }
+    .cardsFuncionarios, .cardsEmpresas, .cardsMedicos {
+        grid-template-columns: 1fr;
+    }
 }
