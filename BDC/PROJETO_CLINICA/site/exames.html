@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exames</title>
+    <title>OcupaTech - Exames</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header id="navbar">
         <article id="titulo">
             <h1>OcupaTech</h1>
-            <h2>Clínica Ocupacional</h2>
+            <p>Clínica Ocupacional</p>
         </article>
+
         <nav>
             <a href="index.html">Início</a>
             <a href="medicos.html">Médicos</a>
@@ -22,9 +23,153 @@
         </nav>
     </header>
 
+    <main>
+        <section id="tituloPainel">
+            <h2>Exames</h2>
+            <p>Gerencie os exames da clínica</p>
+        </section>
+
+        <section id="secaoDados" class="dois">
+            <article>
+                <p>Exames cadastrados</p>
+                <h3>14</h3>
+            </article>
+
+            <article>
+                <p>Tipos de exame</p>
+                <h3>9</h3>
+            </article>
+        </section>
+
+        <section class="painel">
+            <h2>Cadastrar Exame</h2>
+
+            <form class="formulario">
+                <article>
+                    <label>Nome do exame</label>
+                    <input type="text" id="nomeExame">
+                </article>
+
+                <article>
+                    <label>Tipo</label>
+                    <select id="tipoExame">
+                        <option>Clínico</option>
+                        <option>Audiológico</option>
+                        <option>Pulmonar</option>
+                        <option>Oftalmológico</option>
+                        <option>Laboratorial</option>
+                        <option>Cardiológico</option>
+                        <option>Psicológico</option>
+                        <option>Imagem</option>
+                        <option>Neurológico</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Valor</label>
+                    <input type="text" id="valor">
+                </article>
+            </form>
+
+            <button id="botaocadastro" class="verTodos">
+                Cadastrar Exame
+            </button>
+        </section>
+
+        <h2 id="h2Exames">Exames Cadastrados</h2>
+
+        <section class="cardsExames">
+            <article class="cardExame">
+                <h4>Avaliação Clínica</h4>
+                <p>Tipo: Clínico</p>
+                <p>Valor: R$ 90,00</p>
+            </article>
+
+            <article class="cardExame">
+                <h4>Teste de Audição</h4>
+                <p>Tipo: Audiológico</p>
+                <p>Valor: R$ 75,00</p>
+            </article>
+
+            <article class="cardExame">
+                <h4>Teste de Respiração</h4>
+                <p>Tipo: Pulmonar</p>
+                <p>Valor: R$ 110,00</p>
+            </article>
+
+            <article class="cardExame">
+                <h4>Teste de Visão</h4>
+                <p>Tipo: Oftalmológico</p>
+                <p>Valor: R$ 45,00</p>
+            </article>
+
+            <article class="cardExame">
+                <h4>Exame de Glicemia</h4>
+                <p>Tipo: Laboratorial</p>
+                <p>Valor: R$ 30,00</p>
+            </article>
+
+            <article class="cardExame">
+                <h4>Hemograma</h4>
+                <p>Tipo: Laboratorial</p>
+                <p>Valor: R$ 55,00</p>
+            </article>
+
+            <article class="cardExame">
+                <h4>Eletrocardiograma</h4>
+                <p>Tipo: Cardiológico</p>
+                <p>Valor: R$ 120,00</p>
+            </article>
+
+            <article class="cardExame">
+                <h4>Avaliação Psicossocial</h4>
+                <p>Tipo: Psicológico</p>
+                <p>Valor: R$ 160,00</p>
+            </article>
+
+            <article class="cardExame">
+                <h4>Exame de Urina</h4>
+                <p>Tipo: Laboratorial</p>
+                <p>Valor: R$ 35,00</p>
+            </article>
+
+            <article class="cardExame">
+                <h4>Exame de Colesterol</h4>
+                <p>Tipo: Laboratorial</p>
+                <p>Valor: R$ 65,00</p>
+            </article>
+
+            <article class="cardExame">
+                <h4>Radiografia</h4>
+                <p>Tipo: Imagem</p>
+                <p>Valor: R$ 150,00</p>
+            </article>
+            
+            <article class="cardExame">
+                <h4>Teste de Visão de Cores</h4>
+                <p>Tipo: Oftalmológico</p>
+                <p>Valor: R$ 50,00</p>
+            </article>
+
+            <article class="cardExame">
+                <h4>Eletroencefalograma</h4>
+                <p>Tipo: Neurológico</p>
+                <p>Valor: R$ 180,00</p>
+            </article>
+            
+            <article class="cardExame">
+                <h4>Exame Toxicológico</h4>
+                <p>Tipo: Laboratorial</p>
+                <p>Valor: R$ 220,00</p>
+            </article>
+        </section>
+    </main>
+
     <footer>
-        <p>&copy Clínica de Saúde Ocupacional - Gestão de Funcionários</p>
-        <p>Feito Por: OcupaTech</p>
+        <p>&copy Clínica de Saúde Ocupacional</p>
+        <p>Feito Por: Ocupa-Tech</p>
     </footer>
+
+    <script src="exames.js"></script>
 </body>
 </html>

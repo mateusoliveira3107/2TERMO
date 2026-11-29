@@ -7,10 +7,10 @@ INSERT INTO EMPRESA (telefone, cnpj, nome_empresa, razao_social, ativo) VALUES
 ('19954321098', '45678901000163', 'LogiBrasil', 'LogiBrasil Transportes LTDA', false);
 
 INSERT INTO FUNCIONARIO (nome_funcionario, cpf, telefone, data_admissao, cargo, id_empresa) VALUES
-('Rafael Henrique', '10000000001', '19981000001', '2022-03-15', 'Operador de Maquinas', 1),
-('Beatriz Oliveira', '10000000002', '19981000002', '2023-08-01', 'Analista Administrativo', 1),
-('Lucas Almeida', '10000000003', '19981000003', '2021-05-12', 'Soldador', 1),
-('Mariana Costa', '10000000004', '19981000004', '2024-01-10', 'Auxiliar de Producao', 1),
+('Rafael Vieira', '10000000001', '19981000001', '2022-03-15', 'Operador de Maquinas', 1),
+('Pedro Henrique', '10000000002', '19981000002', '2023-08-01', 'Analista Administrativo', 1),
+('Sophia Carolina', '10000000003', '19981000003', '2021-05-12', 'Soldador', 1),
+('Mateus Silva', '10000000004', '19981000004', '2024-01-10', 'Auxiliar de Producao', 1),
 ('Gabriel Santos', '10000000005', '19981000005', '2020-06-20', 'Mecanico Industrial', 2),
 ('Juliana Ferreira', '10000000006', '19981000006', '2023-02-13', 'Supervisora de Producao', 2),
 ('Pedro Martins', '10000000007', '19981000007', '2024-04-18', 'Operador de Empilhadeira', 2),
@@ -38,8 +38,8 @@ INSERT INTO EXAME(nome_exame, tipo, valor) VALUES
 ('Teste de Visao de Cores', 'Oftalmologico', 50.00);
 
 INSERT INTO MEDICO (cpf, crm, nome_medico, telefone, ativo) VALUES
-('20000000001', 'SP100001', 'Ricardo Mendes', '19982000001', true),
-('20000000002', 'SP100002', 'Patricia Almeida', '19982000002', true),
+('20000000001', 'SP100001', 'Celso Ricardo', '19982000001', true),
+('20000000002', 'SP100002', 'Bruno Augusto', '19982000002', true),
 ('20000000003', 'SP100003', 'Eduardo Ribeiro', '19982000003', true),
 ('20000000004', 'SP100004', 'Renata Carvalho', '19982000004', true),
 ('20000000005', 'SP100005', 'Marcelo Fernandes', '19982000005', true),

@@ -13,7 +13,7 @@ botaoEnviar.addEventListener("click", function() {
         if (input.value === "") {
             temCampoVazio = true;
             break;
-        }
+        };
     }
 
     if (temCampoVazio === false) {
@@ -26,45 +26,23 @@ botaoEnviar.addEventListener("click", function() {
     };
 });
 
-const cardsMedicos = document.querySelectorAll('.cardMedico');
+const situacoes = document.querySelectorAll('.situacaoMedico');
+const botoes = document.querySelectorAll('.botaoAtiva');
 
-for (let card of cardsMedicos) {
-    const medicoAtivo = card.querySelector('.situacaoMedico');
-    const botaoAtivarDesativar = card.querySelector('.botaoAtiva');
-
-    if (medicoAtivo.textContent === "Inativo") { // to deixando os botões verdes se o médico estiver ativo
-        botaoAtivarDesativar.style.backgroundColor = "#0c9169";
+for (let i = 0; i < botoes.length; i++) {
+    if (situacoes[i].textContent === "Inativo") {
+        botoes[i].style.backgroundColor = "#0c9169";
     }
-    botaoAtivarDesativar.addEventListener("click", function() {
-        if (medicoAtivo.textContent === "Ativo") {
-            medicoAtivo.textContent = "Inativo";
-            botaoAtivarDesativar.textContent = "Ativar";
-            botaoAtivarDesativar.style.backgroundColor = "#0c9169";
-        } else if (medicoAtivo.textContent === "Inativo") {
-            medicoAtivo.textContent = "Ativo";
-            botaoAtivarDesativar.textContent = "Desativar";
-            botaoAtivarDesativar.style.backgroundColor = "rgb(185, 4, 4)";
+
+    botoes[i].addEventListener("click", function() {
+        if (situacoes[i].textContent === "Ativo") {
+            situacoes[i].textContent = "Inativo";
+            botoes[i].textContent = "Ativar";
+            botoes[i].style.backgroundColor = "#0c9169"; // estou deixando os botões verdes se o médico estiver ativo
         } else {
-            alert("Valor Inválido");
-        };
-        atualizarIndicadores();
+            situacoes[i].textContent = "Ativo";
+            botoes[i].textContent = "Desativar";
+            botoes[i].style.backgroundColor = "rgb(185, 4, 4)";
+        }
     });
-};
-
-function atualizarIndicadores() {
-    let ativos = 0;
-    let inativos = 0;
-
-    for (let card of cardsMedicos) {
-        const situacao = card.querySelector('.situacaoMedico');
-
-        if (situacao.textContent === "Ativo") {
-            ativos+=1;
-        } else if (situacao.textContent === "Inativo") {
-            inativos++;
-        };
-    };
-
-    totalAtivos.textContent = ativos;
-    totalInativos.textContent = inativos;
-};
+}

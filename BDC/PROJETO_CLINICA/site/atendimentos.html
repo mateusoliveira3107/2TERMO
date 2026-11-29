@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atendimentos</title>
+    <title>OcupaTech - Atendimentos</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header id="navbar">
         <article id="titulo">
             <h1>OcupaTech</h1>
-            <h2>Clínica Ocupacional</h2>
+            <p>Clínica Ocupacional</p>
         </article>
+
         <nav>
             <a href="index.html">Início</a>
             <a href="medicos.html">Médicos</a>
@@ -22,9 +23,322 @@
         </nav>
     </header>
 
+    <main>
+        <section id="tituloPainel">
+            <h2>Atendimentos</h2>
+            <p>Gerencie os atendimentos da clínica</p>
+        </section>
+
+        <section id="secaoDados" class="tres">
+            <article>
+                <p>Atendimentos cadastrados</p>
+                <h3>8</h3>
+            </article>
+
+            <article>
+                <p>Concluidos</p>
+                <h3>4</h3>
+            </article>
+
+            <article>
+                <p>Em andamento</p>
+                <h3>1</h3>
+            </article>
+
+            <article>
+                <p>Não iniciados</p>
+                <h3>1</h3>
+            </article>
+
+            <article>
+                <p>Cancelados</p>
+                <h3>1</h3>
+            </article>
+        </section>
+        <section class="painel">
+            <h2>Cadastrar Atendimento</h2>
+
+        <form class="formulario">
+            <article>
+                <label>Funcionário</label>
+                <select id="funcionario">
+                    <option>Rafael Vieira</option>
+                    <option>Pedro Henrique</option>
+                    <option>Sophia Carolina</option>
+                    <option>Mateus Silva</option>
+                    <option>Gabriel Santos</option>
+                    <option>Juliana Ferreira</option>
+                    <option>Pedro Martins</option>
+                    <option>Camila Rodrigues</option>
+                    <option>Bruno Ribeiro</option>
+                    <option>Fernanda Lima</option>
+                    <option>Matheus Gomes</option>
+                    <option>Amanda Souza</option>
+                    <option>Diego Pereira</option>
+                    <option>Felipe Barbosa</option>
+                </select>
+            </article>
+
+            <article>
+                <label>Médico</label>
+                <select id="medico">
+                    <option>Celso Ricardo</option>
+                    <option>Bruno Augusto</option>
+                    <option>Eduardo Ribeiro</option>
+                    <option>Renata Carvalho</option>
+                    <option>Marcelo Fernandes</option>
+                    <option>Cristina Martins</option>
+                    <option>Andre Moreira</option>
+                    <option>Daniela Gomes</option>
+                </select>
+            </article>
+
+            <article>
+                <label>Descrição</label>
+                <input type="text" id="descricao">
+            </article>
+
+            <article>
+                <label>Situação</label>
+                <select id="situacao">
+                    <option>Não iniciado</option>
+                    <option>Em andamento</option>
+                    <option>Concluído</option>
+                    <option>Cancelado</option>
+                </select>
+            </article>
+
+            <article>
+                <label>Data de início</label>
+                <input type="text" id="data1">
+            </article>
+            <article>
+                <label>Data de término</label>
+                <input type="text" id="data2">
+            </article>
+
+            <section class="formulario" id="selecaoExames">
+                <article>
+                    <label>Avaliação Clínica</label>
+                    <select id="simounao1">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Teste de Audição</label>
+                    <select id="simounao2">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Teste de Respiração</label>
+                    <select id="simounao3">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Teste de Visão</label>
+                    <select id="simounao4">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Hemograma</label>
+                    <select id="simounao5">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Exame de Glicemia</label>
+                    <select id="simounao6">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Eletrocardiograma</label>
+                    <select id="simounao7">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Eletroencefalograma</label>
+                    <select id="simounao8">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Radiografia</label>
+                    <select id="simounao9">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Exame Toxicológico</label>
+                    <select id="simounao10">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Avaliação Psicossocial</label>
+                    <select id="simounao11">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Exame de Urina</label>
+                    <select id="simounao12">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Exame de Colesterol</label>
+                    <select id="simounao13">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Teste de Visão de Cores</label>
+                    <select id="simounao14">
+                        <option>Não</option>
+                        <option>Sim</option>
+                    </select>
+                </article>
+            </section>
+        </form>
+
+            <button id="botaocadastro" class="verTodos">
+                Cadastrar Exame
+            </button>
+        </section>
+
+        <h2 id="h2Atendimentos">Atendimentos Cadastrados</h2>
+
+        <section class="cardsAtendimentos">
+            <article class="cardAtendimento">
+                <h4>Atendimento 01</h4>
+                <p>Funcionário: Rafael Vieira</p>
+                <p>Médico: Celso Ricardo</p>
+                <p>Descrição: Atendimento de operador de máquinas</p>
+                <p>Início: 04/11/2026 - 08:00</p>
+                <p>Término: 04/11/2026 - 08:45</p>
+                <p>Exame: Avaliação Clínica — Concluído</p>
+                <p>Exame: Teste de Audição — Concluído</p>
+                <p class="statusatendimento">Concluído</p>
+            </article>
+
+            <article class="cardAtendimento">
+                <h4>Atendimento 02</h4>
+                <p>Funcionário: Pedro Henrique</p>
+                <p>Médico: Renata Carvalho</p>
+                <p>Descrição: Avaliação ocupacional periódica</p>
+                <p>Início: 03/12/2026 - 10:30</p>
+                <p>Término: —</p>
+                <p>Exame: Teste de Visão — Concluído</p>
+                <p>Exame: Teste de Respiração — Andamento</p>
+                <p class="statusatendimento">Em andamento</p>
+            </article>
+
+            <article class="cardAtendimento">
+                <h4>Atendimento 03</h4>
+                <p>Funcionário: Sophia Carolina</p>
+                <p>Médico: Bruno Augusto</p>
+                <p>Descrição: Avaliação de exposição a ruído</p>
+                <p>Início: 04/11/2026 - 10:00</p>
+                <p>Término: 04/11/2026 - 11:00</p>
+                <p>Exame: Teste de Audição — Concluído</p>
+                <p>Exame: Teste de Respiração — Cancelado</p>
+                <p class="statusatendimento">Concluído</p>
+            </article>
+
+            <article class="cardAtendimento">
+                <h4>Atendimento 04</h4>
+                <p>Funcionário: Mateus Silva</p>
+                <p>Médico: Eduardo Ribeiro</p>
+                <p>Descrição: Atendimento de retorno ao trabalho</p>
+                <p>Início: 12/11/2026 - 08:30</p>
+                <p>Término: 12/11/2026 - 09:15</p>
+                <p>Exame: Teste de Visão de Cores — Concluído</p>
+                <p class="statusatendimento">Concluído</p>
+            </article>
+
+            <article class="cardAtendimento">
+                <h4>Atendimento 05</h4>
+                <p>Funcionário: Camila Rodrigues</p>
+                <p>Médico: Andre Moreira</p>
+                <p>Descrição: Atendimento de saúde ocupacional</p>
+                <p>Início: 19/11/2026 - 08:30</p>
+                <p>Término: —</p>
+                <p>Exame: Hemograma — Em andamento</p>
+                <p class="statusatendimento">Em andamento</p>
+            </article>
+
+            <article class="cardAtendimento">
+                <h4>Atendimento 06</h4>
+                <p>Funcionário: Bruno Ribeiro</p>
+                <p>Médico: Daniela Gomes</p>
+                <p>Descrição: Avaliação de saúde na construção civil</p>
+                <p>Início: —</p>
+                <p>Término: —</p>
+                <p>Exame: Radiografia — Cancelado</p>
+                <p class="statusatendimento">Cancelado</p>
+            </article>
+
+            <article class="cardAtendimento">
+                <h4>Atendimento 07</h4>
+                <p>Funcionário: Fernanda Lima</p>
+                <p>Médico: Bruno Augusto</p>
+                <p>Descrição: Avaliação clínica de rotina</p>
+                <p>Início: 21/11/2026 - 09:00</p>
+                <p>Término: 21/11/2026 - 09:45</p>
+                <p>Exame: Avaliação Clínica — Concluído</p>
+                <p>Exame: Hemograma — Concluído</p>
+                <p class="statusatendimento">Concluído</p>
+            </article>
+
+            <article class="cardAtendimento">
+                <h4>Atendimento 08</h4>
+                <p>Funcionário: Matheus Gomes</p>
+                <p>Médico: Eduardo Ribeiro</p>
+                <p>Descrição: Avaliação para trabalho em altura</p>
+                <p>Início: —</p>
+                <p>Término: —</p>
+                <p>Exame: Avaliação Psicossocial — Não iniciado</p>
+                <p class="statusatendimento">Não iniciado</p>
+            </article>
+        </section>
+    </main>
+
     <footer>
-        <p>&copy Clínica de Saúde Ocupacional - Gestão de Funcionários</p>
-        <p>Feito Por: OcupaTech</p>
+        <p>&copy Clínica de Saúde Ocupacional</p>
+        <p>Feito Por: Ocupa-Tech</p>
     </footer>
+
+    <script src="atendimentos.js"></script>
 </body>
 </html>

@@ -12,6 +12,7 @@
   --azul-escuro: #0e6079;
   --cor-da-sombra: #055f5950;
   --cor-da-linha: #005c6859;
+  --cinza: #02010198;
 }
 
 body {
@@ -280,21 +281,35 @@ main h2 {
     gap: 15px;
 }
 
-#h2Funcionarios, #h2Medicos {
+#h2Funcionarios, #h2Medicos, #h2Exames, #h2Atendimentos, #h2Empresas {
     margin: 0;
 }
-.cardsFuncionarios {
+.cardsFuncionarios, .cardsExames {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
 }
-.cardsMedicos {
+.cardsMedicos, .cardsAtendimentos {
     display: grid;
     gap: 10px;
     grid-template-columns: repeat(2, 1fr);
 }
 
-.cardEmpresa, .cardFuncionario, .cardMedico {
+#selecaoExames {
+    display: grid;
+    grid-column: 1/-1; /* Pra ocupar tudo o espaço que tem*/
+    grid-template-columns: repeat(5, 1fr);
+}
+#selecaoExames article label {
+    font-size: 14px;
+}
+
+.quaisExames {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.cardEmpresa, .cardFuncionario, .cardMedico, .cardExame, .cardAtendimento {
     background-color: var(--branco);
     border: 2.3px solid var(--verde-agua-claro-2);
     border-radius: 10px;
@@ -302,16 +317,24 @@ main h2 {
     box-shadow: 2px 4px 10px var(--cor-da-sombra);
 }
 
-.cardEmpresa h4, .cardFuncionario h4, .cardMedico h4 {
+.cardEmpresa h4, .cardFuncionario h4, .cardMedico h4, .cardExame h4, .cardAtendimento h4 {
     color: var(--verde-bem-escuro-1);
     margin-top: 0;
     font-size: 22px;
     margin-left: 10px;
 }
 
-.cardEmpresa p, .cardFuncionario p, .cardMedico p {
+.cardEmpresa p, .cardFuncionario p, .cardMedico p, .cardExame p {
     font-size: 16px;
     margin-left: 10px;
+}
+.cardAtendimento p {
+    margin-left: 10px;
+}
+
+.statusatendimento{
+    font-size: 20px;
+    color: var(--verde-bem-escuro-1);
 }
 
 /* medicos */
@@ -355,6 +378,7 @@ footer p {
     font-weight: 1000;
 }
 
+
 @media (max-width: 1200px) {
     #secaoDados {
         grid-template-columns: repeat(2, 1fr);
@@ -395,12 +419,15 @@ footer p {
         font-size: 34px;
     }
 
-    .cardsFuncionarios, .cardsEmpresas, .cardsMedicos {
+    .cardsFuncionarios, .cardsEmpresas, .cardsMedicos, .cardsExames, .cardsAtendimentos {
         grid-template-columns: repeat(2, 1fr);
+    }
+    #selecaoExames {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
-@media (max-width: 765px) {
+@media (max-width: 770px) {
     body {
         display: block;
     }
@@ -413,6 +440,9 @@ footer p {
 
     #navbar #titulo {
         text-align: center;
+    }
+    #selecaoExames {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     #navbar nav {
@@ -450,7 +480,13 @@ footer p {
     #atalhos article {
         grid-template-columns: 1fr;
     }
-    .cardsFuncionarios, .cardsEmpresas, .cardsMedicos {
+    .cardsFuncionarios, .cardsEmpresas, .cardsMedicos, .cardsExames, .cardsAtendimentos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    #selecaoExames {
         grid-template-columns: 1fr;
     }
 }
