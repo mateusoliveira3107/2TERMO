@@ -12,12 +12,14 @@ botaoEnviar.addEventListener("click", function() {
         if (input.value === "") {
             temCampoVazio = true;
             break;
-        }
-    }
+        };
+    };
 
     if (temCampoVazio === false) {
         for (let input of inputs) {
-            input.value = ""
+            if (input.tagName === "INPUT") { /* Fiz isso para apagar só os inputs, e não os selects*/
+                input.value = "";
+            };
         };
         alert("Exame Cadastrado");
     } else {

@@ -3,10 +3,9 @@ const inputs = [
     document.getElementById('funcionario'),
     document.getElementById('medico'),
     document.getElementById('descricao'),
-    document.getElementById('data1'),
-    document.getElementById('data2'),
     document.getElementById('simounao1'),
-    document.getElementById('simounao2'),
+    document.getElementById('data1'),
+    document.getElementById('simounao2'), /* Não puis data2 de atendimentos.html porque não é obrigatório */
     document.getElementById('simounao3'),
     document.getElementById('simounao4'),
     document.getElementById('simounao5'),
