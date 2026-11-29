@@ -36,7 +36,8 @@ botaoEnviar.addEventListener("click", function() {
                 input.value = "";
             }
         }
-
+        const data2 = document.getElementById('data2');
+        data2.value = "";
         alert("Atendimento Cadastrado");
     } else {
         alert("Preencha todos os campos");
