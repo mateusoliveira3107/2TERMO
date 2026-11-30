@@ -20,26 +20,32 @@ const inputs = [
     document.getElementById('simounao14')
 ]
 
+const data1 = document.getElementById('data1');
+const data2 = document.getElementById("data2");
+
 botaoEnviar.addEventListener("click", function() {
     let temCampoVazio = false;
 
-    for (let input of inputs) {
-        if (input.value === "") {
-            temCampoVazio = true;
-            break;
-        }
-    }
-
-    if (temCampoVazio === false) {
+    if (data2.value !=="" && data1.value >= data2.value) {
+        alert("Informe uma data válida");
+    } else {
         for (let input of inputs) {
-            if (input.tagName === "INPUT") { /* Fiz isso para apagar só os inputs, e não os selects*/
-                input.value = "";
+            if (input.value === "") {
+                temCampoVazio = true;
+                break;
             }
         }
-        const data2 = document.getElementById('data2');
-        data2.value = "";
-        alert("Atendimento Cadastrado");
-    } else {
-        alert("Preencha todos os campos");
+
+        if (temCampoVazio === false) {
+            for (let input of inputs) {
+                if (input.tagName === "INPUT") { /* Fiz isso para apagar só os inputs, e não os selects*/
+                    input.value = "";
+                }
+            }
+            data2.value = "";
+            alert("Atendimento Cadastrado");
+        } else {
+            alert("Preencha todos os campos");
+        }
     }
 });
