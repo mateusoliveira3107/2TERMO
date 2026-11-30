@@ -39,10 +39,12 @@ for (let i = 0; i < botoes.length; i++) {
             situacoes[i].textContent = "Inativo";
             botoes[i].textContent = "Ativar";
             botoes[i].style.backgroundColor = "#0c9169"; // estou deixando os botões verdes se o médico estiver ativo
+            alert("Médico Desativado!");
         } else {
             situacoes[i].textContent = "Ativo";
             botoes[i].textContent = "Desativar";
             botoes[i].style.backgroundColor = "rgb(185, 4, 4)";
+            alert("Médico Ativado!");
         }
     });
 }

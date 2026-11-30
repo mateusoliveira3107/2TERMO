@@ -433,7 +433,7 @@ footer p {
     }
 
     #navbar {
-        position: static;
+        position: static; /* Para o navbar ficar parado na parte de cima, sem acompanhar o rolamento da tela */
         height: auto;
         width: auto;
     }
@@ -449,6 +449,11 @@ footer p {
         flex-direction: row;
         flex-wrap: wrap;
         margin: 0;
+        justify-content: space-evenly;
+    }
+    #navbar nav a {
+        padding: 10px;
+        margin: 1px;
     }
 
     main {

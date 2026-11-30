@@ -42,11 +42,12 @@ for (let i = 0; i < botoes.length; i++) {
             situacoes[i].textContent = "Inativa";
             botoes[i].textContent = "Ativar";
             botoes[i].style.backgroundColor = "#0c9169";
-
+            alert("Empresa Desativada!");
         } else {
             situacoes[i].textContent = "Ativa";
             botoes[i].textContent = "Desativar";
             botoes[i].style.backgroundColor = "rgb(185, 4, 4)";
+            alert("Empresa Ativada!");
         }
     });
 }
