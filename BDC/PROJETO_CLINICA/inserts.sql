@@ -1,7 +1,7 @@
 -- Active: 1792358517408@@127.0.0.1@3306@asd123
 USE clinica_ocupacional;
 INSERT INTO EMPRESA (telefone, cnpj, nome_empresa, razao_social, ativo) VALUES
-('19987654321', '12345678000190', 'MetalTech', 'MetalTech Industrial LTDA', true),
+('19987654321', '12345678000190', 'SenaiTech', 'SenaiTech Industrial LTDA', true),
 ('19976543210', '23456789000181', 'AutoParts', 'AutoParts Componentes Automotivos LTDA', true),
 ('19965432109', '34567890000172', 'ConstruMax', 'ConstruMax Engenharia e Construcoes LTDA', true),
 ('19954321098', '45678901000163', 'LogiBrasil', 'LogiBrasil Transportes LTDA', false);
@@ -21,6 +21,7 @@ INSERT INTO FUNCIONARIO (nome_funcionario, cpf, telefone, data_admissao, cargo, 
 ('Amanda Souza', '10000000012', '19981000012', '2024-06-03', 'Tecnica de Seguranca do Trabalho', 3),
 ('Diego Pereira', '10000000013', '19981000013', '2020-10-19', 'Motorista', 4),
 ('Felipe Barbosa', '10000000015', '19981000015', '2023-05-25', 'Conferente', 4);
+
 INSERT INTO EXAME(nome_exame, tipo, valor) VALUES
 ('Avaliacao Clinica Ocupacional', 'Clinico', 90.00),
 ('Audiometria Tonal', 'Audiologico', 75.00),
@@ -302,11 +303,13 @@ SELECT * FROM atendimento;
 SELECT * FROM atendimento_exame;
 
 -- consultar empresas ativas
-SELECT * FROM empresa
+SELECT nome_empresa, razao_social, telefone, cnpj
+FROM empresa
 WHERE ativo = TRUE;
 
 -- consultar exames por valor
-SELECT * FROM exame
+SELECT nome_exame, tipo, valor 
+FROM exame
 ORDER BY valor DESC;
 
 -- consultar funcionários e suas empresas
@@ -319,20 +322,26 @@ ON f.id_empresa = e.id_empresa;
 SELECT a.id_atendimento, m.nome_medico
 FROM atendimento AS a
 INNER JOIN medico AS m
-ON a.id_medico = m.id_medico;
+ON a.id_medico = m.id_medico
+ORDER BY a.id_atendimento ASC;
 
 -- consultar quantidade de funcionários por empresa
 SELECT e.nome_empresa, COUNT(f.id_funcionario) AS total_funcionarios
 FROM empresa AS e
 LEFT JOIN funcionario AS f
 ON e.id_empresa = f.id_empresa
-GROUP BY e.id_empresa, e.nome_empresa;
+GROUP BY e.id_empresa;
 
 -- consultar quais os exames de cada atendimento
 SELECT ae.id_atendimento, e.nome_exame, ae.status_exame
 FROM atendimento_exame AS ae
 INNER JOIN exame AS e
 ON ae.id_exame = e.id_exame;
+
+-- Consultar atendimentos concluídos
+SELECT COUNT(*) AS total_concluidos
+FROM atendimento
+WHERE status_atendimento = 'concluido';
 
 -- Consultar atendimentos com resultado apto
 SELECT * FROM atendimento
@@ -349,6 +358,7 @@ INNER JOIN funcionario AS f
 ON a.id_funcionario = f.id_funcionario;
 
 -- Consultar quantidade de atendimentos por resultado
-SELECT resultado_atendimento, COUNT(*) AS total
+SELECT resultado_atendimento,
+COUNT(*) AS total
 FROM atendimento
 GROUP BY resultado_atendimento;
