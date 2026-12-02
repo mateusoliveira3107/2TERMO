@@ -93,7 +93,7 @@ min-width: 0;
     font-size: 18px;
 }
 
-#secaoDados {
+#indexMain #secaoDados {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 15px;
@@ -197,6 +197,10 @@ main h2 {
     gap: 10px;
 }
 
+#atalhos h2 {
+    margin-top: 10px;
+}
+
 #atalhos a {
     padding: 20px 12px;
     text-align: center;
@@ -219,6 +223,8 @@ main h2 {
 
 /* Empresas */
 #secaoDados {
+    display: grid;
+    gap: 15px;
     grid-template-columns: repeat(3, 1fr);
 }
 
@@ -393,7 +399,7 @@ footer p {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    #secaoDados, #secaoDados.tres {
+    #secaoDados, #secaoDados.tres, #indexMain #secaoDados {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -461,7 +467,7 @@ footer p {
         padding: 20px;
     }
 
-    #secaoDados, #secaoDados.tres {
+    #secaoDados, #secaoDados.tres, #indexMain #secaoDados {
         grid-template-columns: 1fr;
     }
 

@@ -16,7 +16,7 @@ botaoEnviar.addEventListener("click", function() {
             break;
         };
     }
-    if (situacao === ""){
+    if (situacao.value === ""){
         temCampoVazio = true;
     }
 
