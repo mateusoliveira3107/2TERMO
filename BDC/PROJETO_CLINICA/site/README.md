@@ -1,12 +1,12 @@
 # OcupaTech — Clínica Ocupacional
 
-MVP (Minimum Viable Product) ou Produto Viável Mínimo de um dashboard visual HTML, CSS e JavaScript de uma clínica ocupacional
+Protótipo frontend de um sistema de gerenciamento de uma clínica ocupacional, desenvolvido com HTML, CSS e JavaScript.
 
 ## Sobre o projeto
 
 O OcupaTech é um projeto acadêmico desenvolvido durante o segundo termo do curso técnico de Desenvolvimento de Sistemas do SENAI Luiz Varga.
 
-O projeto o objetivo de representar um sistema de gerenciamento de uma clínica ocupacional, facilitando a organização de empresas, funcionários, médicos, exames e atendimentos.
+O projeto tem o objetivo de representar um sistema de gerenciamento de uma clínica ocupacional, facilitando a organização de empresas, funcionários, médicos, exames e atendimentos.
 
 ## Tecnologias utilizadas
 
