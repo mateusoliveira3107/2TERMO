@@ -3,9 +3,9 @@ const inputs = [
     document.getElementById('nomeFuncionario'),
     document.getElementById('cpf'),
     document.getElementById('telefone'),
-    document.getElementById('dataAdmissao'),
     document.getElementById('cargo')
 ]
+const dataadmissao = document.getElementById('dataAdmissao');
 
 botaoEnviar.addEventListener("click", function() {
     let temCampoVazio = false;
@@ -21,6 +21,7 @@ botaoEnviar.addEventListener("click", function() {
         for (let input of inputs) {
             input.value = ""
         };
+        dataadmissao.value = "";
         alert("Funcionario Cadastrada");
     } else {
         alert("Preencha todos os campos");

@@ -59,6 +59,7 @@ CREATE TABLE IF NOT EXISTS atendimento (
     id_atendimento int auto_increment,
     descricao_atendimento text not null,
     status_atendimento varchar(20) not null default 'nao_iniciado',
+    resultado_atendimento varchar(20) default 'aguardando',
     data_inicio datetime,
     data_termino datetime,
     id_funcionario int not null,
@@ -68,6 +69,7 @@ CREATE TABLE IF NOT EXISTS atendimento (
     constraint fk_funcionario_atendimento foreign key (id_funcionario) references funcionario (id_funcionario),
     constraint fk_medico_atendimento foreign key (id_medico) references medico (id_medico),
     constraint ck_status_atendimento check (status_atendimento in ('concluido', 'andamento', 'nao_iniciado', 'cancelado')),
+    constraint ck_resultado_atendimento check (resultado_atendimento in ('apto', 'inapto', 'aguardando')),
     constraint ck_datas_atendimento check (data_termino > data_inicio)
 );
 

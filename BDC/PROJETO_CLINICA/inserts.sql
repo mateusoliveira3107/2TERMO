@@ -49,22 +49,22 @@ INSERT INTO MEDICO (cpf, crm, nome_medico, telefone, ativo) VALUES
 ('20000000009', 'SP100009', 'Roberto Azevedo', '19982000009', false),
 ('20000000010', 'SP100010', 'Luciana Cardoso', '19982000010', false);
 
-INSERT INTO ATENDIMENTO (descricao_atendimento, status_atendimento, data_inicio, data_termino, id_funcionario, id_medico) VALUES
-('Atendimento periodico de operador de maquinas', 'concluido', '2026-11-03 08:00:00', '2026-11-03 08:45:00', 1, 1),
-('Avaliacao ocupacional periodica', 'concluido', '2026-11-03 09:00:00', '2026-11-03 09:30:00', 2, 1),
-('Avaliacao de exposicao a ruido ocupacional', 'concluido', '2026-11-04 10:00:00', '2026-11-04 11:00:00', 3, 2),
-('Atendimento de retorno ao trabalho', 'concluido', '2026-11-05 08:30:00', '2026-11-05 09:15:00', 4, 3),
-('Avaliacao periodica de mecanico industrial', 'concluido', '2026-11-06 13:00:00', '2026-11-06 14:00:00', 5, 4),
-('Atendimento para mudanca de riscos ocupacionais', 'concluido', '2026-11-09 09:00:00', '2026-11-09 10:00:00', 6, 5),
-('Avaliacao ocupacional para operacao de empilhadeira', 'andamento', '2026-11-26 08:00:00', NULL, 7, 6),
-('Atendimento periodico de qualidade', 'andamento', '2026-11-26 08:30:00', NULL, 8, 7),
-('Avaliacao de saude na construcao civil', 'nao_iniciado', NULL, NULL, 9, 8),
-('Atendimento ocupacional periodico', 'nao_iniciado', NULL, NULL, 10, 2),
-('Avaliacao para trabalho em altura', 'nao_iniciado', NULL, NULL, 11, 3),
-('Atendimento preventivo de saude ocupacional', 'cancelado', NULL, NULL, 12, 4),
-('Atendimento demissional de motorista', 'concluido', '2026-11-20 14:00:00', '2026-11-20 15:00:00', 13, 5),
-('Atendimento demissional de auxiliar de logistica', 'cancelado', NULL, NULL, 8, 6),
-('Avaliacao complementar de saude ocupacional', 'nao_iniciado', NULL, NULL, 1, 7);
+INSERT INTO ATENDIMENTO (descricao_atendimento, status_atendimento, resultado_atendimento, data_inicio, data_termino, id_funcionario, id_medico) VALUES
+('Atendimento periodico de operador de maquinas', 'concluido', 'apto', '2026-11-03 08:00:00', '2026-11-03 08:45:00', 1, 1),
+('Avaliacao ocupacional periodica', 'concluido', 'apto', '2026-11-03 09:00:00', '2026-11-03 09:30:00', 2, 1),
+('Avaliacao de exposicao a ruido ocupacional', 'concluido', 'inapto', '2026-11-04 10:00:00', '2026-11-04 11:00:00', 3, 2),
+('Atendimento de retorno ao trabalho', 'concluido', 'apto', '2026-11-05 08:30:00', '2026-11-05 09:15:00', 4, 3),
+('Avaliacao periodica de mecanico industrial', 'concluido', 'apto', '2026-11-06 13:00:00', '2026-11-06 14:00:00', 5, 4),
+('Atendimento para mudanca de riscos ocupacionais', 'concluido', 'apto', '2026-11-09 09:00:00', '2026-11-09 10:00:00', 6, 5),
+('Avaliacao ocupacional para operacao de empilhadeira', 'andamento', 'aguardando', '2026-11-26 08:00:00', NULL, 7, 6),
+('Atendimento periodico de qualidade', 'andamento', 'aguardando', '2026-11-26 08:30:00', NULL, 8, 7),
+('Avaliacao de saude na construcao civil', 'nao_iniciado', 'aguardando', NULL, NULL, 9, 8),
+('Atendimento ocupacional periodico', 'nao_iniciado', 'aguardando', NULL, NULL, 10, 2),
+('Avaliacao para trabalho em altura', 'nao_iniciado', 'aguardando', NULL, NULL, 11, 3),
+('Atendimento preventivo de saude ocupacional', 'cancelado', NULL, NULL, NULL, 12, 4),
+('Atendimento demissional de motorista', 'concluido', 'apto', '2026-11-20 14:00:00', '2026-11-20 15:00:00', 13, 5),
+('Atendimento demissional de auxiliar de logistica', 'cancelado', NULL, NULL, NULL, 8, 6),
+('Avaliacao complementar de saude ocupacional', 'nao_iniciado', 'aguardando', NULL, NULL, 1, 7);
 
 INSERT INTO ATENDIMENTO_EXAME (id_exame, id_atendimento, status_exame) VALUES
 (1, 1, 'concluido'),
@@ -119,11 +119,11 @@ WHERE NOME_EXAME = 'Exame De Alergia';
 
 
 UPDATE ATENDIMENTO
-SET STATUS_ATENDIMENTO = 'concluido', DATA_TERMINO = NOW()
+SET STATUS_ATENDIMENTO = 'concluido', RESULTADO_ATENDIMENTO = 'apto', DATA_TERMINO = NOW()
 WHERE ID_ATENDIMENTO = 8;
 
 UPDATE ATENDIMENTO
-SET STATUS_ATENDIMENTO = 'andamento', DATA_INICIO = NOW()
+SET STATUS_ATENDIMENTO = 'andamento', RESULTADO_ATENDIMENTO = 'aguardando', DATA_INICIO = NOW()
 WHERE ID_ATENDIMENTO = 11;
 
 
@@ -227,8 +227,8 @@ WHERE ID_EXAME IN (@ID_EXAME_1, @ID_EXAME_2);
 
 SAVEPOINT criacao_exame;
 
-INSERT INTO ATENDIMENTO (descricao_atendimento, status_atendimento, data_inicio, data_termino, id_funcionario, id_medico) VALUES
-('Atendimento de operador de máquinas', 'andamento', '2026-10-09 05:00:00', NULL, @ULTIMO_ID_FUNCIONARIO, @ULTIMO_ID_MEDICO);
+INSERT INTO ATENDIMENTO (descricao_atendimento, status_atendimento, resultado_atendimento, data_inicio, data_termino, id_funcionario, id_medico) VALUES
+('Atendimento de operador de máquinas', 'andamento', 'aguardando', '2026-10-09 05:00:00', NULL, @ULTIMO_ID_FUNCIONARIO, @ULTIMO_ID_MEDICO);
 
 SET @ID_ATENDIMENTO = LAST_INSERT_ID();
 
@@ -238,7 +238,7 @@ INSERT INTO ATENDIMENTO_EXAME (id_exame, id_atendimento, status_exame) VALUES
 (@ID_EXAME_1, @ID_ATENDIMENTO, 'nao_iniciado'),
 (@ID_EXAME_2, @ID_ATENDIMENTO, 'nao_iniciado');
 
-SELECT EX.nome_exame AS EXAME, AE.status_exame, ME.nome_medico, AT.data_inicio, AT.data_termino
+SELECT EX.nome_exame AS EXAME, AE.status_exame, ME.nome_medico, AT.data_inicio, AT.data_termino, AT.resultado_atendimento
 FROM atendimento_exame AS AE
 INNER JOIN atendimento AS AT
 ON AT.id_atendimento = AE.id_atendimento
@@ -333,3 +333,22 @@ SELECT ae.id_atendimento, e.nome_exame, ae.status_exame
 FROM atendimento_exame AS ae
 INNER JOIN exame AS e
 ON ae.id_exame = e.id_exame;
+
+-- Consultar atendimentos com resultado apto
+SELECT * FROM atendimento
+WHERE resultado_atendimento = 'apto';
+
+-- Consultar atendimentos com resultado inapto
+SELECT * FROM atendimento
+WHERE resultado_atendimento = 'inapto';
+
+-- Consultar funcionários e os resultados deles
+SELECT f.nome_funcionario, a.resultado_atendimento
+FROM atendimento AS a
+INNER JOIN funcionario AS f
+ON a.id_funcionario = f.id_funcionario;
+
+-- Consultar quantidade de atendimentos por resultado
+SELECT resultado_atendimento, COUNT(*) AS total
+FROM atendimento
+GROUP BY resultado_atendimento;

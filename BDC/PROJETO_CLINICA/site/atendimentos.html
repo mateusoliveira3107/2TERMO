@@ -101,22 +101,17 @@
             <article>
                 <label>Situação</label>
                 <select id="situacao">
-                    <option>Não iniciado</option>
                     <option>Em andamento</option>
-                    <option>Concluído</option>
+                    <option>Não iniciado</option>
                     <option>Cancelado</option>
                 </select>
             </article>
 
             <article>
                 <label>Data de início</label>
-                <input type="datetime" id="data1">
+                <input type="text" id="data1">
             </article>
-            <article>
-                <label>Data de término</label>
-                <input type="datetime" id="data2">
-            </article>
-
+            
             <section class="formulario" id="selecaoExames">
                 <article>
                     <label>Avaliação Clínica</label>
@@ -235,6 +230,35 @@
             <button id="botaocadastro" class="verTodos">Cadastrar Atendimento</button>
         </section>
 
+        <section class="painel">
+            <h2>Finalizar atendimento</h2>
+            <form class="formulario">
+                <article>
+                    <label>Atendimento</label>
+                    <select id="qualAtendimento">
+                        <option value="">Selecione</option>
+                        <option>Atendimento 02 - Pedro Henrique</option>
+                        <option>Atendimento 05 - Camila Rodrigues</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Resultado final</label>
+                    <select id="resultadofinal">
+                        <option>Apto</option>
+                        <option>Inapto</option>
+                    </select>
+                </article>
+
+                <article>
+                    <label>Data de término</label>
+                    <input type="text" id="data2">
+                </article>
+            </form>
+
+            <button id="botaofinalizar" class="verTodos">Finalizar Atendimento</button>
+        </section>
+
         <h2 id="h2Atendimentos">Atendimentos Cadastrados</h2>
 
         <section class="cardsAtendimentos">
@@ -244,9 +268,10 @@
                 <p>Médico: Celso Ricardo</p>
                 <p>Descrição: Atendimento de operador de máquinas</p>
                 <p>Início: 04/11/2026 - 08:00</p>
-                <p>Término: 04/11/2026 - 08:45</p>
+                <p class="dataTermino">Término: 04/11/2026 - 08:45</p>
                 <p>Exame: Avaliação Clínica — Concluído</p>
                 <p>Exame: Teste de Audição — Concluído</p>
+                <p class="resultadoAtendimento">Resultado: Apto</p>
                 <p class="statusatendimento">Concluído</p>
             </article>
 
@@ -256,9 +281,10 @@
                 <p>Médico: Renata Carvalho</p>
                 <p>Descrição: Avaliação ocupacional periódica</p>
                 <p>Início: 03/12/2026 - 10:30</p>
-                <p>Término: —</p>
+                <p class="dataTermino">Término: —</p>
                 <p>Exame: Teste de Visão — Concluído</p>
                 <p>Exame: Teste de Respiração — Andamento</p>
+                <p class="resultadoAtendimento">Resultado: Aguardando</p>
                 <p class="statusatendimento">Em andamento</p>
             </article>
 
@@ -268,9 +294,10 @@
                 <p>Médico: Bruno Augusto</p>
                 <p>Descrição: Avaliação de exposição a ruído</p>
                 <p>Início: 04/11/2026 - 10:00</p>
-                <p>Término: 04/11/2026 - 11:00</p>
+                <p class="dataTermino">Término: 04/11/2026 - 11:00</p>
                 <p>Exame: Teste de Audição — Concluído</p>
                 <p>Exame: Teste de Respiração — Cancelado</p>
+                <p class="resultadoAtendimento">Resultado: Inapto</p>
                 <p class="statusatendimento">Concluído</p>
             </article>
 
@@ -280,8 +307,9 @@
                 <p>Médico: Eduardo Ribeiro</p>
                 <p>Descrição: Atendimento de retorno ao trabalho</p>
                 <p>Início: 12/11/2026 - 08:30</p>
-                <p>Término: 12/11/2026 - 09:15</p>
+                <p class="dataTermino">Término: 12/11/2026 - 09:15</p>
                 <p>Exame: Teste de Visão de Cores — Concluído</p>
+                <p class="resultadoAtendimento">Resultado: Apto</p>
                 <p class="statusatendimento">Concluído</p>
             </article>
 
@@ -291,8 +319,9 @@
                 <p>Médico: Andre Moreira</p>
                 <p>Descrição: Atendimento de saúde ocupacional</p>
                 <p>Início: 19/11/2026 - 08:30</p>
-                <p>Término: —</p>
+                <p class="dataTermino">Término: —</p>
                 <p>Exame: Hemograma — Em andamento</p>
+                <p class="resultadoAtendimento">Resultado: Aguardando</p>
                 <p class="statusatendimento">Em andamento</p>
             </article>
 
@@ -302,8 +331,9 @@
                 <p>Médico: Daniela Gomes</p>
                 <p>Descrição: Avaliação de saúde na construção civil</p>
                 <p>Início: —</p>
-                <p>Término: —</p>
+                <p class="dataTermino">Término: —</p>
                 <p>Exame: Radiografia — Cancelado</p>
+                <p class="resultadoAtendimento">Resultado: Sem resultado</p>
                 <p class="statusatendimento">Cancelado</p>
             </article>
 
@@ -313,9 +343,10 @@
                 <p>Médico: Bruno Augusto</p>
                 <p>Descrição: Avaliação clínica de rotina</p>
                 <p>Início: 21/11/2026 - 09:00</p>
-                <p>Término: 21/11/2026 - 09:45</p>
+                <p class="dataTermino">Término: 21/11/2026 - 09:45</p>
                 <p>Exame: Avaliação Clínica — Concluído</p>
                 <p>Exame: Hemograma — Concluído</p>
+                <p class="resultadoAtendimento">Resultado: Apto</p>
                 <p class="statusatendimento">Concluído</p>
             </article>
 
@@ -325,8 +356,9 @@
                 <p>Médico: Eduardo Ribeiro</p>
                 <p>Descrição: Avaliação para trabalho em altura</p>
                 <p>Início: —</p>
-                <p>Término: —</p>
+                <p class="dataTermino">Término: —</p>
                 <p>Exame: Avaliação Psicossocial — Não iniciado</p>
+                <p class="resultadoAtendimento">Resultado: Aguardando</p>
                 <p class="statusatendimento">Não iniciado</p>
             </article>
         </section>

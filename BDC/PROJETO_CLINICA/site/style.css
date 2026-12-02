@@ -264,7 +264,7 @@ main h2 {
     transition: all 0.2s ease;
 }
 
-#botaocadastro {
+#botaocadastro, #botaofinalizar {
     border: none;
     font-size: 14px;
     font-weight: bolder;
@@ -364,6 +364,7 @@ main h2 {
 #secaoDados.dois {
     grid-template-columns: repeat(2, 1fr);
 }
+
 
 footer {
     background: linear-gradient(150deg,#227aacef, #2783b9e3, #3595ccef);
