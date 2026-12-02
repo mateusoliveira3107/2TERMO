@@ -23,6 +23,8 @@ const inputs = [
 
 const data1 = document.getElementById('data1');
 const situacao = document.getElementById('situacao');
+const funcionario = document.getElementById('funcionario');
+const medico = document.getElementById('medico');
 
 botaoEnviar.addEventListener("click", function() {
     let temCampoVazio = false;
@@ -42,11 +44,17 @@ botaoEnviar.addEventListener("click", function() {
         alert("Um atendimento não iniciado não pode ter data de início");
     } else {
         for (let input of inputs) {
-            if (input.tagName === "INPUT") { /* Fiz isso para apagar só os inputs, e não os selects*/
+            if (input.tagName === 'INPUT') {
                 input.value = "";
+                funcionario.value = "";
+                medico.value = "";
+            } /* Fiz isso para apagar só os inputs, e não os selects*/
+            else {
+                input.value = "Não"
             }
         }
-
+        
+        situacao.value = 'Não iniciado'
         data1.value = "";
         alert("Atendimento Cadastrado");
     }

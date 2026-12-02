@@ -3,9 +3,9 @@ const inputs = [
     document.getElementById('nomeEmpresa'),
     document.getElementById('razaoSocial'),
     document.getElementById('cnpj'),
-    document.getElementById('situacao'),
     document.getElementById('telefone')
 ]
+const situacao = document.getElementById('situacao');
 
 botaoEnviar.addEventListener("click", function() {
     let temCampoVazio = false;
@@ -16,11 +16,15 @@ botaoEnviar.addEventListener("click", function() {
             break;
         };
     }
+    if (situacao === ""){
+        temCampoVazio = true;
+    }
 
     if (temCampoVazio === false) {
         for (let input of inputs) {
             input.value = ""
         };
+        situacao.value = 'Ativa'
         alert("Empresa Cadastrada");
     } else {
         alert("Preencha todos os campos");

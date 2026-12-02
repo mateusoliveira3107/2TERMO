@@ -17,10 +17,9 @@ botaoEnviar.addEventListener("click", function() {
 
     if (temCampoVazio === false) {
         for (let input of inputs) {
-            if (input.tagName === "INPUT") { /* Fiz isso para apagar só os inputs, e não os selects*/
-                input.value = "";
-            };
+            input.value = "";
         };
+        
         alert("Exame Cadastrado");
     } else {
         alert("Preencha todos os campos");

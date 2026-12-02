@@ -3,6 +3,7 @@ const inputs = [
     document.getElementById('nomeFuncionario'),
     document.getElementById('cpf'),
     document.getElementById('telefone'),
+    document.getElementById('empresa'),
     document.getElementById('cargo')
 ]
 const dataadmissao = document.getElementById('dataAdmissao');
