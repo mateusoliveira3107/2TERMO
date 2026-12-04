@@ -1,5 +1,6 @@
--- Active: 1792358517408@@127.0.0.1@3306@asd123
+-- Active: 1792358517408@@127.0.0.1@3306@clinica_ocupacional
 USE clinica_ocupacional;
+
 INSERT INTO EMPRESA (telefone, cnpj, nome_empresa, razao_social, ativo) VALUES
 ('19987654321', '12345678000190', 'SenaiTech', 'SenaiTech Industrial LTDA', true),
 ('19976543210', '23456789000181', 'AutoParts', 'AutoParts Componentes Automotivos LTDA', true),
@@ -85,6 +86,9 @@ INSERT INTO ATENDIMENTO_EXAME (id_exame, id_atendimento, status_exame) VALUES
 
 
 -- UPDATES
+select * from empresa
+where id_empresa = 1 OR nome_empresa = 'ConstruMax';
+
 UPDATE EMPRESA
 SET TELEFONE = '19998576664'
 WHERE ID_EMPRESA = 1;
@@ -93,6 +97,9 @@ UPDATE EMPRESA
 SET ATIVO = FALSE
 WHERE NOME_EMPRESA = 'ConstruMax';
 
+-- funcionario
+select * from funcionario
+where id_funcionario in (7,1);
 
 UPDATE FUNCIONARIO
 SET TELEFONE = '19983720709'
@@ -102,7 +109,7 @@ UPDATE FUNCIONARIO
 SET CARGO = 'Gestor de segurança'
 WHERE ID_FUNCIONARIO = 1;
 
-
+-- medico
 UPDATE MEDICO
 SET NOME_MEDICO = 'Neymar Pereira'
 WHERE ID_MEDICO = 10;
@@ -111,7 +118,7 @@ UPDATE MEDICO
 SET ATIVO = FALSE
 WHERE ID_MEDICO = 5;
 
-
+-- exame
 UPDATE EXAME
 SET NOME_EXAME = 'Exame De Alergia'
 WHERE NOME_EXAME = 'Espirometria';
@@ -120,7 +127,7 @@ UPDATE EXAME
 SET VALOR = 69.99
 WHERE NOME_EXAME = 'Exame De Alergia';
 
-
+-- atendimento_exame e atendimento
 UPDATE ATENDIMENTO_EXAME
 SET STATUS_EXAME = 'concluido'
 WHERE ID_ATENDIMENTO = 8;
@@ -129,7 +136,7 @@ UPDATE ATENDIMENTO
 SET STATUS_ATENDIMENTO = 'concluido', RESULTADO_ATENDIMENTO = 'apto', DATA_TERMINO = NOW()
 WHERE ID_ATENDIMENTO = 8;
 
--- FIZEMOS UM TESTE COM TRIGGER PARA AUTOMATIZAR A ATUALIZAÇÃO DE DATA DE TERMINO
+-- TESTE COM TRIGGER PARA AUTOMATIZAR A ATUALIZAÇÃO DE DATA DE TERMINO
 DELIMITER $$
 
 CREATE TRIGGER trg_data_atendimento
@@ -153,11 +160,17 @@ WHERE ID_ATENDIMENTO = 7;
 
 
 
-
 -- INICIANDO O ATENDIMENTO 11
+select * from atendimento
+WHERE ID_ATENDIMENTO = 11;
+
 UPDATE ATENDIMENTO
 SET STATUS_ATENDIMENTO = 'andamento', DATA_INICIO = NOW()
 WHERE ID_ATENDIMENTO = 11;
+
+
+select * from atendimento_exame
+WHERE ID_EXAME = 11 AND ID_ATENDIMENTO = 11;
 
 UPDATE ATENDIMENTO_EXAME
 SET STATUS_EXAME = 'andamento'
@@ -166,6 +179,8 @@ WHERE ID_EXAME = 11 AND ID_ATENDIMENTO = 11;
 
 
 -- DELETES
+select * from atendimento_exame where id_exame = 4 AND id_atendimento = 2;
+
 DELETE FROM ATENDIMENTO_EXAME
 WHERE ID_EXAME = 4 AND ID_ATENDIMENTO = 2;
 
@@ -173,31 +188,36 @@ DELETE FROM ATENDIMENTO_EXAME
 WHERE ID_EXAME = 9 AND ID_ATENDIMENTO = 9;
 
 
+-- atendimento
+select * from atendimento where id_atendimento in (12,14);
 DELETE FROM ATENDIMENTO
 WHERE ID_ATENDIMENTO = 12;
 
 DELETE FROM ATENDIMENTO
 WHERE ID_ATENDIMENTO = 14;
 
--- TESTE COM ERRO, ID_ATENDIMENTO 13 ESTÁ RELACIONADO COM ATENDIMENTO_EXAME
--- DELETE FROM ATENDIMENTO
--- WHERE ID_ATENDIMENTO = 13;
+-- TESTE COM ERRO PORQUE ID_ATENDIMENTO 13 ESTÁ RELACIONADO COM ATENDIMENTO_EXAME
+DELETE FROM ATENDIMENTO
+WHERE ID_ATENDIMENTO = 13;
 
-
+-- funcionário
+select * from funcionario where id_funcionario in (12,14);
 DELETE FROM FUNCIONARIO
 WHERE ID_FUNCIONARIO = 12;
 
 DELETE FROM FUNCIONARIO
 WHERE ID_FUNCIONARIO = 14;
 
-
+-- médico
+select * from medico where id_medico in (9,10);
 DELETE FROM MEDICO
 WHERE ID_MEDICO = 9;
 
 DELETE FROM MEDICO
 WHERE ID_MEDICO = 10;
 
-
+-- exame
+select * from exame where id_exame in (6,8);
 DELETE FROM EXAME
 WHERE ID_EXAME = 6;
 
@@ -210,6 +230,7 @@ INSERT INTO EMPRESA (telefone, cnpj, nome_empresa, razao_social, ativo) VALUES
 ('19002291234', '29909087633352', 'GlobalMovel', 'Global Empresa de Moveis', true);
 
 SET @ID_NOVA_EMPRESA = LAST_INSERT_ID();
+SELECT * FROM EMPRESA WHERE id_empresa = @ID_NOVA_EMPRESA
 
 DELETE FROM EMPRESA
 WHERE ID_EMPRESA = @ID_NOVA_EMPRESA;
@@ -220,13 +241,14 @@ START TRANSACTION;
 INSERT INTO EMPRESA (telefone, cnpj, nome_empresa, razao_social, ativo) VALUES
 ('19009993333', '29909070912355', 'NexusTecnologia', 'Nexus Empresa Tecnologia', true);
 SET @ULTIMO_ID_EMPRESA = LAST_INSERT_ID();
+
 SELECT * FROM EMPRESA
 WHERE ID_EMPRESA = @ULTIMO_ID_EMPRESA;
 
 SAVEPOINT criacao_empresa;
 
 INSERT INTO FUNCIONARIO (nome_funcionario, cpf, telefone, data_admissao, cargo, id_empresa) VALUES
-('Ricardo Souza Mendez', '21400120099', '19898989999', '2023-05-21', 'Gestor de Maquinas', @ULTIMO_ID_EMPRESA);
+('Ricardo Mendez', '21400120099', '19898989999', '2023-05-21', 'Gestor de Maquinas', @ULTIMO_ID_EMPRESA);
 
 SET @ULTIMO_ID_FUNCIONARIO = LAST_INSERT_ID();
 SELECT * FROM FUNCIONARIO
@@ -235,11 +257,11 @@ WHERE ID_FUNCIONARIO = @ULTIMO_ID_FUNCIONARIO;
 SAVEPOINT criacao_funcionario;
 
 INSERT INTO MEDICO (cpf, crm, nome_medico, telefone, ativo) VALUES
-('20099800026', 'SP190082', 'Matias Oliveira', '19900992873', true);
+('20099800026', 'SP190082', 'Mateus Pereira', '19900992873', true);
 
 SET @ULTIMO_ID_MEDICO = LAST_INSERT_ID();
 SELECT * FROM medico
-WHERE cpf = '20099800026';
+WHERE id_medico = @ULTIMO_ID_MEDICO;
 
 SAVEPOINT criacao_medico;
 
@@ -257,9 +279,11 @@ WHERE ID_EXAME IN (@ID_EXAME_1, @ID_EXAME_2);
 SAVEPOINT criacao_exame;
 
 INSERT INTO ATENDIMENTO (descricao_atendimento, status_atendimento, resultado_atendimento, data_inicio, data_termino, id_funcionario, id_medico) VALUES
-('Atendimento de operador de máquinas', 'andamento', 'aguardando', '2026-10-09 05:00:00', NULL, @ULTIMO_ID_FUNCIONARIO, @ULTIMO_ID_MEDICO);
+('Atendimento de operador de máquinas', 'nao_iniciado', 'aguardando', NOW(), NULL, @ULTIMO_ID_FUNCIONARIO, @ULTIMO_ID_MEDICO);
 
 SET @ID_ATENDIMENTO = LAST_INSERT_ID();
+SELECT * FROM ATENDIMENTO
+WHERE id_atendimento = @ID_ATENDIMENTO
 
 SAVEPOINT criacao_atendimento;
 
@@ -267,7 +291,7 @@ INSERT INTO ATENDIMENTO_EXAME (id_exame, id_atendimento, status_exame) VALUES
 (@ID_EXAME_1, @ID_ATENDIMENTO, 'nao_iniciado'),
 (@ID_EXAME_2, @ID_ATENDIMENTO, 'nao_iniciado');
 
-SELECT EX.nome_exame AS EXAME, AE.status_exame, ME.nome_medico, AT.data_inicio, AT.data_termino, AT.resultado_atendimento
+SELECT EX.nome_exame AS exame, AE.status_exame, ME.nome_medico, FU.nome_funcionario AS funcionario, AT.data_inicio, AT.data_termino, AT.resultado_atendimento
 FROM atendimento_exame AS AE
 INNER JOIN atendimento AS AT
 ON AT.id_atendimento = AE.id_atendimento
@@ -275,10 +299,12 @@ INNER JOIN EXAME AS EX
 ON EX.id_exame = AE.id_exame
 INNER JOIN MEDICO AS ME
 ON ME.id_medico = AT.id_medico
+INNER JOIN funcionario AS FU
+ON FU.id_funcionario = AT.id_funcionario
 WHERE AE.ID_ATENDIMENTO = @ID_ATENDIMENTO;
 
 COMMIT; -- POSTAR AS MUDANÇAS DA TRANSACTION
--- ROLLBACK; -- SE NECESSÁRIO - DESCARTAR MUDANÇAS DA TRANSACTION CASO HAJA UM ERRO
+-- ROLLBACK; SE FOR NECESSÁRIO DESCARTAR MUDANÇAS DA TRANSACTION CASO HAJA UM ERRO
 
 -- TRANSACTION COM ROLLBACK
 START TRANSACTION;
@@ -347,7 +373,7 @@ INNER JOIN empresa AS e
 ON f.id_empresa = e.id_empresa;
 
 -- consultar atendimentos e seus médicos
-SELECT a.id_atendimento, m.nome_medico
+SELECT a.id_atendimento, a.descricao_atendimento, m.nome_medico
 FROM atendimento AS a
 INNER JOIN medico AS m
 ON a.id_medico = m.id_medico
@@ -360,6 +386,10 @@ LEFT JOIN funcionario AS f
 ON e.id_empresa = f.id_empresa
 GROUP BY e.id_empresa;
 
+-- empresa teste
+INSERT INTO EMPRESA (telefone, cnpj, nome_empresa, razao_social, ativo) VALUES
+('19999887144', '2888087633352', 'EmpresaTeste', 'Empresa de teste', true);
+
 -- consultar quais os exames de cada atendimento
 SELECT ae.id_atendimento, e.nome_exame, ae.status_exame
 FROM atendimento_exame AS ae
@@ -367,7 +397,7 @@ INNER JOIN exame AS e
 ON ae.id_exame = e.id_exame;
 
 -- Consultar atendimentos concluídos
-SELECT COUNT(*) AS total_concluidos
+SELECT COUNT(*) AS atendimentos_concluidos
 FROM atendimento
 WHERE status_atendimento = 'concluido';
 
@@ -390,3 +420,6 @@ SELECT resultado_atendimento,
 COUNT(*) AS total
 FROM atendimento
 GROUP BY resultado_atendimento;
+
+select * from atendimento where resultado_atendimento IS NULL;
+select * from atendimento where status_atendimento = 'cancelado';
