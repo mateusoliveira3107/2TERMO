@@ -226,8 +226,9 @@ WHERE ID_EXAME = 8;
 
 
 -- EMPRESA TESTE PORQUE TODAS EMPRESAS ESTÃO RELACIONADAS
-INSERT INTO EMPRESA (telefone, cnpj, nome_empresa, razao_social, ativo) VALUES
-('19002291234', '29909087633352', 'GlobalMovel', 'Global Empresa de Moveis', true);
+UPDATE EMPRESA
+SET ativo = FALSE
+WHERE id = 2;
 
 SET @ID_NOVA_EMPRESA = LAST_INSERT_ID();
 SELECT * FROM EMPRESA WHERE id_empresa = @ID_NOVA_EMPRESA;
