@@ -230,7 +230,7 @@ INSERT INTO EMPRESA (telefone, cnpj, nome_empresa, razao_social, ativo) VALUES
 ('19002291234', '29909087633352', 'GlobalMovel', 'Global Empresa de Moveis', true);
 
 SET @ID_NOVA_EMPRESA = LAST_INSERT_ID();
-SELECT * FROM EMPRESA WHERE id_empresa = @ID_NOVA_EMPRESA
+SELECT * FROM EMPRESA WHERE id_empresa = @ID_NOVA_EMPRESA;
 
 DELETE FROM EMPRESA
 WHERE ID_EMPRESA = @ID_NOVA_EMPRESA;
@@ -279,11 +279,11 @@ WHERE ID_EXAME IN (@ID_EXAME_1, @ID_EXAME_2);
 SAVEPOINT criacao_exame;
 
 INSERT INTO ATENDIMENTO (descricao_atendimento, status_atendimento, resultado_atendimento, data_inicio, data_termino, id_funcionario, id_medico) VALUES
-('Atendimento de operador de máquinas', 'nao_iniciado', 'aguardando', NOW(), NULL, @ULTIMO_ID_FUNCIONARIO, @ULTIMO_ID_MEDICO);
+('Atendimento de operador de máquinas', 'nao_iniciado', 'aguardando', NULL, NULL, @ULTIMO_ID_FUNCIONARIO, @ULTIMO_ID_MEDICO);
 
 SET @ID_ATENDIMENTO = LAST_INSERT_ID();
 SELECT * FROM ATENDIMENTO
-WHERE id_atendimento = @ID_ATENDIMENTO
+WHERE id_atendimento = @ID_ATENDIMENTO;
 
 SAVEPOINT criacao_atendimento;
 
@@ -380,15 +380,15 @@ ON a.id_medico = m.id_medico
 ORDER BY a.id_atendimento ASC;
 
 -- consultar quantidade de funcionários por empresa
+-- empresa teste
+INSERT INTO EMPRESA (telefone, cnpj, nome_empresa, razao_social, ativo) VALUES
+('19999887144', '2888087633352', 'EmpresaTeste', 'Empresa de teste', true);
+
 SELECT e.nome_empresa, COUNT(f.id_funcionario) AS total_funcionarios
 FROM empresa AS e
 LEFT JOIN funcionario AS f
 ON e.id_empresa = f.id_empresa
 GROUP BY e.id_empresa;
-
--- empresa teste
-INSERT INTO EMPRESA (telefone, cnpj, nome_empresa, razao_social, ativo) VALUES
-('19999887144', '2888087633352', 'EmpresaTeste', 'Empresa de teste', true);
 
 -- consultar quais os exames de cada atendimento
 SELECT ae.id_atendimento, e.nome_exame, ae.status_exame
