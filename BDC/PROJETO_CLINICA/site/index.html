@@ -4,23 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OcupaTech - Clínica Ocupacional</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="imagens/favicon.png" type="image/x-icon">
 </head>
 <body>
     <header id="navbar">
         <article id="titulo">
-            <h1>OcupaTech</h1>
+            <section>
+                <img src="imagens/favicon.png" alt="ícone principal ocupa tech">
+                <h1>OcupaTech</h1>
+            </section>
             <p>Clínica Ocupacional</p>
         </article>
 
         <nav>
-            <a href="index.html">Início</a>
-            <a href="medicos.html">Médicos</a>
-            <a href="funcionarios.html">Funcionários</a>
-            <a href="empresas.html">Empresas</a>
-            <a href="exames.html">Exames</a>
-            <a href="atendimentos.html">Atendimentos</a>
+            <a href="index.html" class="pagAtual"> <img src="imagens/iconedashboard.png" alt="icone início dashboard" class="icone">Início</a>
+            <a href="medicos.html" class="outraPag"> <img src="imagens/iconemedico.png" alt="icone página médicos" class="icone">Médicos</a>
+            <a href="empresas.html" class="outraPag"> <img src="imagens/iconeempresa.png" alt="icone página empresas" class="icone">Empresas</a>
+            <a href="funcionarios.html" class="outraPag"> <img src="imagens/iconefuncionario.png" alt="icone página funcionários" class="icone">Funcionários</a>  
+            <a href="exames.html" class="outraPag"> <img src="imagens/iconeexame.png" alt="icone página exames" class="icone">Exames</a>
+            <a href="atendimentos.html" class="outraPag"> <img src="imagens/iconeatendimento.png" alt="icone página atendimentos" class="icone">Atendimentos</a>
         </nav>
     </header>
 
@@ -92,30 +95,56 @@
             <article id="resumo">
                 <h2>Resumo dos atendimentos</h2>
 
-                <section>
+                <section id="totalatendimentos">
                     <p>Total de atendimentos</p>
-                    <strong>8</strong>
+                    <strong>9</strong>
                 </section>
 
-                <section>
-                    <p>Concluídos</p>
-                    <strong>4</strong>
-                </section>
+                <article>
+                    <section>
+                        <p>Concluídos</p>
+                        <strong>4</strong>
+                    </section>
 
-                <section>
-                    <p>Em andamento</p>
-                    <strong>2</strong>
-                </section>
+                    <div class="barra" id="barra1">
+                        <div class="partepreenchida"></div>
+                    </div>
+                </article>
+                
 
-                <section>
-                    <p>Não iniciados</p>
-                    <strong>1</strong>
-                </section>
+                <article>
+                    <section>
+                        <p>Em andamento</p>
+                        <strong>2</strong>
+                    </section>
 
-                <section>
-                    <p>Cancelados</p>
-                    <strong>1</strong>
-                </section>
+                    <div class="barra" id="barra2">
+                        <div class="partepreenchida"></div>
+                    </div>
+                </article>
+                
+                <article>
+                    <section>
+                        <p>Não iniciados</p>
+                        <strong>2</strong>
+                    </section>
+
+                    <div class="barra" id="barra3">
+                        <div class="partepreenchida"></div>
+                    </div>
+                </article>
+                
+
+                <article>
+                    <section>
+                        <p>Cancelados</p>
+                        <strong id="barra4texto">1</strong>
+                    </section>
+
+                    <div class="barra" id="barra4">
+                        <div class="partepreenchida"></div>
+                    </div>
+                </article>
             </article>
 
         </section>
@@ -125,18 +154,17 @@
 
             <article>
                 <a href="medicos.html">Novo Médico</a>
-                <a href="funcionarios.html">Novo Funcionário</a>
                 <a href="empresas.html">Nova Empresa</a>
+                <a href="funcionarios.html">Novo Funcionário</a>
                 <a href="exames.html">Novo Exame</a>
                 <a href="atendimentos.html">Novo Atendimento</a>
             </article>
         </section>
     </main>
 
-
     <footer>
         <p>&copy Clínica de Saúde Ocupacional</p>
-        <p>Feito Por: Ocupa-Tech</p>
+        <p>Feito por: Ocupa-Tech</p>
     </footer>
 </body>
 </html>

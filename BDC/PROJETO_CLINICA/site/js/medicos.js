@@ -1,11 +1,10 @@
-const botaoEnviar = document.getElementById('botaocadastro');
+const botaoEnviar = document.getElementById('botaomedico');
 const inputs = [
-    document.getElementById('nomeEmpresa'),
-    document.getElementById('razaoSocial'),
-    document.getElementById('cnpj'),
+    document.getElementById('nomeMedico'),
+    document.getElementById('cpf'),
+    document.getElementById('crm'),
     document.getElementById('telefone')
 ]
-const situacao = document.getElementById('situacao');
 
 botaoEnviar.addEventListener("click", function() {
     let temCampoVazio = false;
@@ -16,42 +15,36 @@ botaoEnviar.addEventListener("click", function() {
             break;
         };
     }
-    if (situacao.value === ""){
-        temCampoVazio = true;
-    }
 
     if (temCampoVazio === false) {
         for (let input of inputs) {
             input.value = ""
         };
-        situacao.value = 'Ativa'
-        alert("Empresa Cadastrada");
+        alert("Médico Cadastrado");
     } else {
         alert("Preencha todos os campos");
     };
 });
 
-
-// peguei a mesma lógica do javascript de medicos para desativar e ativar
-const situacoes = document.querySelectorAll('.situacoEmpresa');
+const situacoes = document.querySelectorAll('.situacaoMedico');
 const botoes = document.querySelectorAll('.botaoAtiva');
 
 for (let i = 0; i < botoes.length; i++) {
-    if (situacoes[i].textContent === "Inativa") {
+    if (situacoes[i].textContent === "Inativo") {
         botoes[i].style.backgroundColor = "#0c9169";
     }
 
     botoes[i].addEventListener("click", function() {
-        if (situacoes[i].textContent === "Ativa") {
-            situacoes[i].textContent = "Inativa";
+        if (situacoes[i].textContent === "Ativo") {
+            situacoes[i].textContent = "Inativo";
             botoes[i].textContent = "Ativar";
-            botoes[i].style.backgroundColor = "#0c9169";
-            alert("Empresa Desativada!");
+            botoes[i].style.backgroundColor = "#0c9169"; // estou deixando os botões verdes se o médico estiver ativo
+            alert("Médico Desativado!");
         } else {
-            situacoes[i].textContent = "Ativa";
+            situacoes[i].textContent = "Ativo";
             botoes[i].textContent = "Desativar";
             botoes[i].style.backgroundColor = "rgb(185, 4, 4)";
-            alert("Empresa Ativada!");
+            alert("Médico Ativado!");
         }
     });
 }

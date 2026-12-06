@@ -15,19 +15,22 @@
   --cinza: #02010198;
 }
 
+img {
+    max-width: 100%;
+}
+
 body {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     margin: 0;
     padding: 0;
     background: linear-gradient(280deg,#f5feff, #d5e4e3, #cbdfdd, #b2cddd);
     display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
+    grid-template-columns: 340px 1fr;
 }
 
 #navbar {
     position: fixed;
-    top: 0;
-    background: linear-gradient(90deg,rgb(233, 255, 252), rgb(244, 255, 254), var(--branco));
+    background-color: rgb(237, 245, 245);
     box-shadow: 6px 0 10px var(--cor-da-sombra);
     height: 100%;
     width: 340px;
@@ -36,40 +39,69 @@ body {
 #navbar #titulo {
     color: var(--branco);
     font-family: Verdana, Geneva, Tahoma, sans-serif;
-    background: linear-gradient(#21b7c2, #2eb4be, #2ebac4);
+    background: linear-gradient(#095d68, #096e75);
     font-weight: bolder;
     padding: 25px 30px;
 }
 
+#navbar #titulo section {
+    display: flex;
+    gap: 5px;
+}
+
+#navbar #titulo img {
+    width: 20%;
+}
+
+.icone {
+    width: 23px;
+    margin: -5px 0 -5px 0;
+}
+
 #navbar #titulo h1 {
     margin: 0;
-    font-size: 34px;
+    margin-top: 10px;
+    font-size: 30px;
 }
 
 #navbar #titulo p {
     font-size: 18px;
+    margin-top: 5px;
+    font-weight: 400;
 }
 
 #navbar nav {
     display: flex;
     flex-direction: column;
     margin-top: 20px;
-    gap: 20px;
+    gap: 15px;
     padding: 0 20px;
 }
 
 #navbar nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     text-decoration: none;
-    color: var(--verde-bem-escuro-2);
     font-size: 18px;
-    padding: 15px;
+    padding: 17px;
     border-radius: 10px;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
+}
+
+.outraPag {
+    color: var(--verde-bem-escuro-2);
+}
+.pagAtual {
+    color: white;
+    background-color: #07bda4;
 }
 
 #navbar nav a:hover {
     color: var(--branco);
-    background-color: var(--verde-agua-claro);
+    background-color: #03968a;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.3);
 }
 
 main {
@@ -78,7 +110,7 @@ main {
     flex-direction: column;
     gap: 25px;
     grid-column: 2;
-min-width: 0;
+    min-width: 0;
 }
 
 #tituloPainel h2 {
@@ -154,7 +186,7 @@ min-width: 0;
 }
 
 main h2 {
-    font-size: 21px;
+    font-size: 22px;
     color: var(--verde-bem-escuro-1);
     margin-top: 0;
 }
@@ -165,14 +197,16 @@ main h2 {
     text-decoration: none;
     color: var(--branco);
     border-radius: 10px;
-    padding: 15px;
+    padding: 15px 20px;
     background-color: var(--azul-claro);
     transition: all 0.2s ease;
+    box-shadow: 1px 6px 6px var(--cor-da-sombra);
 }
 
 .verTodos:hover {
     background-color: var(--azul-escuro);
-    transform: translateY(1px);
+    transform: translateY(2px);
+    box-shadow: 0 3px 4px var(--cor-da-sombra);
 }
 
 #resumo section {
@@ -180,15 +214,76 @@ main h2 {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    border-bottom: solid 2px var(--cor-da-linha);
     font-size: 14px;
     margin: 2.5px;
-    padding: 0 5px;
+    padding: 0 10px;
+    margin-bottom: 0;
+}
+
+#totalatendimentos {
+    border-bottom: solid 2px var(--cor-da-linha);
 }
 
 #resumo strong {
-    color: var(--verde-escuro);
-    font-size: 20px;
+    font-size: 16px;
+}
+
+#totalatendimentos {
+    background-color: var(--cinza-medio);
+}
+#totalatendimentos p {
+    color: var(--verde-bem-escuro-2);
+}
+#totalatendimentos strong {
+    font-size: 24px;
+}
+
+#resumo article {
+    border: none;
+    padding: 7px 0 0 0;
+    box-shadow: none;
+}
+.barra {
+    display: grid;
+    margin: 0 9px 0 9px;
+    margin-top: -3px;
+    height: 7px;
+    background-color: #d6e0e0;
+    border-radius: 100px;
+}
+.partepreenchida {
+    height: 100%;
+    border-radius: 100px;
+    background-color: #0a887f;
+}
+
+#barra1 {
+    grid-template-columns: 4fr 5fr; /* primeira barra é 4 de 8, então é 50% */
+}
+
+
+#barra2, #barra3 {
+    grid-template-columns: 2fr 7fr; /* a segunda barra é 2 de 8, é o mesmo que 1 de 4 */
+}
+
+
+#barra4 {
+    grid-template-columns: 1fr 8fr; /* barras 3 e 4 são 1 de 8 */
+}
+
+#areaAtualizarAtendimentos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+.painel {
+    display: flex;
+    flex-direction: column;
+}
+
+#secaoIniciarCancelar {
+    display: grid;
+    gap: 8px;
 }
 
 #atalhos article {
@@ -199,6 +294,8 @@ main h2 {
 
 #atalhos h2 {
     margin-top: 10px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 1000;
 }
 
 #atalhos a {
@@ -212,6 +309,8 @@ main h2 {
     text-decoration: none;
     transition: all 0.3s ease;
     box-shadow: 2px 4px 10px var(--cor-da-sombra);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 600;
 }
 
 #atalhos a:hover {
@@ -258,27 +357,70 @@ main h2 {
     min-width: 0;
 }
 
-.botaoCadastro {
-    margin-top: 20px;
-    padding: 12px 20px;
-    background-color: var(--azul-claro);
-    color: var(--branco);
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-#botaocadastro, #botaofinalizar {
+.botaocadastro, #botaofinalizar, #botaocancelar, #botaoiniciar {
     border: none;
     font-size: 14px;
     font-weight: bolder;
     cursor: pointer;
+    width: 98%;
+    align-self: center; /* novo conteúdo aprendido: alinhar o próprio elemento no centro. Funciona só com display flex*/
+}
+
+.botaocadastro {
+    width: 70%;
+    background: var(--azul-claro); /* deg de degree/graus */
+    transition: all 0.3s ease;
+}
+.botaocadastro:hover {
+    background: var(--azul-escuro)
+}
+
+#botaoiniciar {
+    background-color: #03968a;
+    transition: all 0.3s ease;
+}
+#botaoiniciar:hover {
+    background-color: var(--verde-escuro);
+}
+
+#botaofinalizar {
+    margin-top: auto;
 }
 
 .botaoCadastro:hover {
     background-color: var(--azul-escuro);
+}
+
+.formulario2 {
+    display: grid;
+    gap: 30px;
+}
+
+.formulario2 article {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.formulario2 input, .formulario2 select {
+    padding: 12px;
+    border: 1px solid var(--cinza-medio);
+    border-radius: 6px;
+    background-color: var(--branco);
+    font-size: 14px;
+    font-family: inherit;
+    min-width: 0;
+}
+#botaocancelar {
+    background-color: #c72121;
+    color: rgb(241, 241, 241);
+    transition: all 0.3s ease;
+}
+#botaocancelar:hover {
+    background-color: #831212;
+    border-color: #831212;
+    transform: translateY(2px);
+    color: var(--branco);
 }
 
 .cardsEmpresas {
@@ -301,10 +443,20 @@ main h2 {
     grid-template-columns: repeat(2, 1fr);
 }
 
+#selecaoExames article {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 0;
+}
+
+#selecaoExames article input {
+    height: 15px;
+}
 #selecaoExames {
     display: grid;
-    grid-column: 1/-1; /* Pra ocupar tudo o espaço que tem*/
-    grid-template-columns: repeat(5, 1fr);
+    gap: 10px 80px;
+    grid-column: 1/-1; /* Para ocupar todo o espaço que tem*/
+    grid-template-columns: 1fr 1fr 1fr;
 }
 #selecaoExames article label {
     font-size: 14px;
@@ -353,7 +505,7 @@ main h2 {
     border-radius: 5px;
     cursor: pointer;
     margin-left: 10px;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
     box-shadow: 2px 4px 5px rgba(0, 0, 0, 0.5);
     width: 100px;
 }
@@ -373,16 +525,17 @@ main h2 {
 
 
 footer {
-    background: linear-gradient(150deg,#227aacef, #2783b9e3, #3595ccef);
+    background: linear-gradient(150deg,#1a8092fb, #17adb3f5, rgba(42, 136, 180, 0.973));
     padding: 10px;
     text-align: center;
-    font-size: 14px;
     grid-column: 2;
 }
 footer p {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     margin: 4px;
+    font-size: 14px;
     color: white;
-    font-weight: 1000;
+    font-weight: 600;
 }
 
 
@@ -422,15 +575,19 @@ footer p {
         width: 280px;
     }
     #navbar #titulo h1 {
-        margin: 0;
-        font-size: 34px;
+        margin-top: 5px;
+        font-size: 28px;
     }
 
     .cardsFuncionarios, .cardsEmpresas, .cardsMedicos, .cardsExames, .cardsAtendimentos {
         grid-template-columns: repeat(2, 1fr);
     }
     #selecaoExames {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #areaAtualizarAtendimentos {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -445,9 +602,21 @@ footer p {
         width: auto;
     }
 
+    #navbar #titulo section {
+        display: flex;
+        justify-content: center;
+    }
     #navbar #titulo {
         text-align: center;
     }
+
+    #navbar #titulo img {
+        width: 50px;
+    }
+    #navbar #titulo h1 {
+        font-size: 34px;
+    }
+
     #selecaoExames {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -480,6 +649,9 @@ footer p {
         max-width: 100%;
         padding: 15px;
     }
+    #selecaoExames article label {
+        font-size: 13px;
+    }
 
     #secaoDados.dois {
         grid-template-columns:1fr;
@@ -497,8 +669,14 @@ footer p {
     }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 520px) {
     #selecaoExames {
         grid-template-columns: 1fr;
+    }
+    main h2 {
+        text-align: center;
+    }
+    #botaofinalizar {
+        margin-top: 20px;
     }
 }

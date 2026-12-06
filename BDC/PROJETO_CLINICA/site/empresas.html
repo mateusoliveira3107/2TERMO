@@ -4,23 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OcupaTech - Empresas</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="imagens/favicon.png" type="image/x-icon">
 </head>
 <body>
     <header id="navbar">
         <article id="titulo">
-            <h1>OcupaTech</h1>
+            <section>
+                <img src="imagens/favicon.png" alt="ícone principal ocupa tech">
+                <h1>OcupaTech</h1>
+            </section>
             <p>Clínica Ocupacional</p>
         </article>
 
         <nav>
-            <a href="index.html">Início</a>
-            <a href="medicos.html">Médicos</a>
-            <a href="funcionarios.html">Funcionários</a>
-            <a href="empresas.html">Empresas</a>
-            <a href="exames.html">Exames</a>
-            <a href="atendimentos.html">Atendimentos</a>
+            <a href="index.html" class="outraPag"> <img src="imagens/iconedashboard.png" alt="icone início dashboard" class="icone">Início</a>
+            <a href="medicos.html" class="outraPag"> <img src="imagens/iconemedico.png" alt="icone página médicos" class="icone">Médicos</a>
+            <a href="empresas.html" class="pagAtual"> <img src="imagens/iconeempresa.png" alt="icone página empresas" class="icone">Empresas</a>
+            <a href="funcionarios.html" class="outraPag"><img src="imagens/iconefuncionario.png" alt="icone página funcionários" class="icone">Funcionários</a>
+            <a href="exames.html" class="outraPag"> <img src="imagens/iconeexame.png" alt="icone página exames" class="icone">Exames</a>
+            <a href="atendimentos.html" class="outraPag"> <img src="imagens/iconeatendimento.png" alt="icone página atendimentos" class="icone">Atendimentos</a>
         </nav>
     </header>
 
@@ -77,7 +80,7 @@
                 </article>
             </form>
 
-            <button id="botaocadastro" class="verTodos">
+            <button id="botaoempresa" class="verTodos botaocadastro">
                 Cadastrar Empresa
             </button>
         </section>
@@ -119,9 +122,9 @@
 
     <footer>
         <p>&copy Clínica de Saúde Ocupacional</p>
-        <p>Feito Por: Ocupa-Tech</p>
+        <p>Feito por: Ocupa-Tech</p>
     </footer>
 
-    <script src="empresa.js"></script>
+    <script src="js/empresa.js"></script>
 </body>
 </html>

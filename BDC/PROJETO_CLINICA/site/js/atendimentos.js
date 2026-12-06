@@ -1,4 +1,4 @@
-const botaoEnviar = document.getElementById('botaocadastro');
+const botaoEnviar = document.getElementById('botaoenvio');
 
 const inputs = [
     document.getElementById('funcionario'),
@@ -6,7 +6,7 @@ const inputs = [
     document.getElementById('descricao'),
     document.getElementById('situacao'),
     document.getElementById('simounao1'),
-    document.getElementById('simounao2'), /* Não puis data 1 e data2 de atendimentos.html pois são validadas separadamente */
+    document.getElementById('simounao2'), /* Não coloquei data 1 e data2 de atendimentos.html pois são validadas separadamente */
     document.getElementById('simounao3'),
     document.getElementById('simounao4'),
     document.getElementById('simounao5'),
@@ -44,13 +44,11 @@ botaoEnviar.addEventListener("click", function() {
         alert("Um atendimento não iniciado não pode ter data de início");
     } else {
         for (let input of inputs) {
-            if (input.tagName === 'INPUT') {
-                input.value = "";
-                funcionario.value = "";
-                medico.value = "";
+            if (input.type === 'checkbox') { /* foi necessario colocar esse checkbox pois o checkbox não fica vazio ao colocar value = "" */
+                input.checked = false;
             } /* Fiz isso para apagar só os inputs, e não os selects*/
             else {
-                input.value = "Não"
+                input.value = ""
             }
         }
         
@@ -60,18 +58,53 @@ botaoEnviar.addEventListener("click", function() {
     }
 });
 
-// parte da finalização de atendimento
+// Parte da finalização de atendimento
 const botaoFinalizar = document.getElementById('botaofinalizar');
 const qualAtendimento = document.getElementById('qualAtendimento');
 const resultadoFinal = document.getElementById('resultadofinal');
-const data2 = document.getElementById('data2');
+const datafinalizaratendimento = document.getElementById('datafinalizaratendimento');
 
 botaoFinalizar.addEventListener("click", function() {
-    if (qualAtendimento.value === "" || resultadoFinal.value === "" || data2.value === "") {
-        alert("Preencha todos os campos");
+    if (qualAtendimento.value === "" || resultadoFinal.value === "") {
+        alert("Selecione um atendimento");
+    } else if (datafinalizaratendimento.value === "") {
+        alert("Informe uma data de término");
     } else {
-        data2.value = "";
+        datafinalizaratendimento.value = "";
         qualAtendimento.value = "";
+        resultadoFinal.value = ""
         alert("Atendimento Finalizado");
     }
 });
+
+// Parte do início de um atendimento
+const botaoIniciar = document.getElementById('botaoiniciar');
+const inputiniciar = document.getElementById('atendimentoConcluir');
+const datainicioatendimento = document.getElementById('datainiciaratendimento');
+
+botaoIniciar.addEventListener("click", function() {
+    if (inputiniciar.value === "") {
+        alert("Selecione um atendimento");
+    } else if (datainicioatendimento.value === "") {
+        alert("Informe uma data de início");
+    }
+    else {
+        inputiniciar.value = "";
+        datainicioatendimento.value = "";
+        alert("Atendimento Iniciado");
+    };
+});
+
+
+// Parte de cancelar atendimento
+const botaocancelar = document.getElementById("botaocancelar");
+const inputcancelar = document.getElementById("atendimentoCancelar");
+
+botaocancelar.addEventListener("click", function() {
+    if (inputcancelar.value === "") {
+        alert("Selecione um atendimento");
+    } else {
+        inputcancelar.value = "";
+        alert("Atendimento Cancelado")
+    }
+})
