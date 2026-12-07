@@ -353,8 +353,7 @@ main h2 {
     border-radius: 6px;
     background-color: var(--branco);
     font-size: 14px;
-    font-family: inherit;
-    min-width: 0;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
 .botaocadastro, #botaofinalizar, #botaocancelar, #botaoiniciar {
@@ -408,7 +407,7 @@ main h2 {
     border-radius: 6px;
     background-color: var(--branco);
     font-size: 14px;
-    font-family: inherit;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     min-width: 0;
 }
 #botaocancelar {
