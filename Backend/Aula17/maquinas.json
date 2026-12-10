@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "nome": "Fresadora",
+        "setor": "Ferramentaria",
+        "status": "operando"
+    },
+    {
+        "id": 2,
+        "nome": "Torno",
+        "setor": "Usinagem",
+        "status": "manutencao"
+    },
+    {
+        "id": 3,
+        "nome": "Esteira",
+        "setor": "Montagem",
+        "status": "operando"
+    },
+    {
+        "id": 4,
+        "nome": "Prensa Hidraulica",
+        "setor": "Estamparia",
+        "status": "manutencao"
+    },
+    {
+        "id": 5,
+        "nome": "Braco robotico",
+        "setor": "Montagem",
+        "status": "manutencao"
+    }
+]
