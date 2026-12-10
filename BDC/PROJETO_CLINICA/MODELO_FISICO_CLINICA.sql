@@ -1,4 +1,4 @@
--- Active: 1792358517408@@127.0.0.1@3306@clinica_ocupacional
+-- Active: 1795086595435@@127.0.0.1@3306@bancodedados360
 CREATE DATABASE IF NOT EXISTS clinica_ocupacional;
 USE clinica_ocupacional;
 
