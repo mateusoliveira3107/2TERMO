@@ -16,17 +16,5 @@
     "nome": "Braco robotico",
     "setor": "Montagem",
     "status": "manutencao"
-  },
-  {
-    "id": 4,
-    "maquina": "Serra",
-    "setor": "Montagem",
-    "status": "manutencao"
-  },
-  {
-    "id": 5,
-    "nome": "Guilhotina",
-    "setor": "Corte",
-    "status": "operacional"
   }
 ]

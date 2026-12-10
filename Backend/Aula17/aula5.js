@@ -9,17 +9,17 @@ function adicionarMaquinaComValidacao(novaMaquina) {
 
     if (idJaExiste) {
         console.error(`[Erro] Operacao cancelada: Ja existe uma maquina com o ID ${novaMaquina.id}.`);
+        return false;
     }
-
-    maquinas.push(novaMaquina)
+    maquinas.push(novaMaquina);
     salvar.salvarMaquinas(maquinas);
     console.log(`[SUCESSO] Maquina ${novaMaquina.nome} adicionada com sucesso!`);
-    return true;
+
 }
 
 adicionarMaquinaComValidacao(
-    {"id": 4,"nome": "Serra","setor": "Montagem","status": "manutencao"}
-);
+    {"id": 1, "nome": "Torno", "setor": "Corte", "status": "operacional"}
+); // Deve salvar
 adicionarMaquinaComValidacao(
-    {"id": 5,"nome": "Guilhotina","setor": "Corte","status": "operacional"}
+    {"id": 4, "nome": "Torno", "setor": "ferramentaria", "status": "operacional"}
 ); // Deve salvar
