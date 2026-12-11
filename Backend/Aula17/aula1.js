@@ -7,7 +7,7 @@ function carregarDados() {
     try {
         if (!fs.existsSync(CAMINHO_ARQUIVO)) { // função é executada caso o caminho_arquivo NÃO exista
             console.warn("aviso: 'maquinas.json' não encontrado. Iniciando lista vazia.");
-            return [];
+            return []; // Retorna um array vazio
         }
         const texto = fs.readFileSync(CAMINHO_ARQUIVO, 'utf-8'); // utf-8 é o modo padrão português brasileiro
 
@@ -23,7 +23,7 @@ function carregarDados() {
     }
 }
 
-const dados = carregarDados();
+const dados = carregarDados(); // variável armazena os dados do maquinas.json como objeto através da função carregarDados que criamos
 console.log(`Maquinas carregadas com sucesso: ${dados.length}`);
 
 module.exports = { // module.exports exporta as funções que quisermos do arquivo. No caso estou importando a função 'carregarDados' para ser utilizada em outros arquivos
