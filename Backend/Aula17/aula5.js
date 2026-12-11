@@ -1,5 +1,12 @@
 const carregar = require('./aula1');
-const salvar = require('./aula4');
+const fs = require('fs');
+
+function salvarMaquinas(maquinas) {
+    const jsonTexto = JSON.stringify(maquinas, null, 2);
+
+    fs.writeFileSync('maquinas.json', jsonTexto, 'utf-8');
+    console.log("Base de dados atualizada no disco com sucesso.");
+}
 
 function adicionarMaquinaComValidacao(novaMaquina) {
     const maquinas = carregar.carregarDados();
@@ -11,15 +18,15 @@ function adicionarMaquinaComValidacao(novaMaquina) {
         console.error(`[Erro] Operacao cancelada: Ja existe uma maquina com o ID ${novaMaquina.id}.`);
         return false;
     }
-    maquinas.push(novaMaquina);
-    salvar.salvarMaquinas(maquinas);
-    console.log(`[SUCESSO] Maquina ${novaMaquina.nome} adicionada com sucesso!`);
 
+    maquinas.push(novaMaquina);
+    salvarMaquinas(maquinas);
+    console.log(`[SUCESSO] Maquina ${novaMaquina.nome} adicionada com sucesso!`);
 }
 
 adicionarMaquinaComValidacao(
     {"id": 1, "nome": "Torno", "setor": "Corte", "status": "operacional"}
-); // Deve salvar
+); // Deve dar erro
 adicionarMaquinaComValidacao(
-    {"id": 4, "nome": "Torno", "setor": "ferramentaria", "status": "operacional"}
+    {"id": 7, "nome": "Torno", "setor": "ferramentaria", "status": "operacional"}
 ); // Deve salvar
