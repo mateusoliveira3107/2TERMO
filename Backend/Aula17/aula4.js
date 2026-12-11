@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const CAMINHO_ARQUIVO = path.join(__dirname, 'maquinas.json');
+const CAMINHO_ARQUIVO = path.join(__dirname, 'maquinas.json'); // variável que armazena o caminho do arquivo maquinas.json
 
 function salvarMaquinas(maquinas) { // Criando função que vai receber o parâmetro 'maquinas'
     const jsonTexto = JSON.stringify(maquinas, null, 2); // stringify transforma o array que está como objeto JavaScript em string/texto

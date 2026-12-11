@@ -1,4 +1,4 @@
-const carregar = require('./aula1');
+const carregar = require('./aula1'); // importando as funções da aula1 para poder utilizar o 'carregarDados'
 const path = require('node:path')
 const fs = require('node:fs');
 
