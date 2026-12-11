@@ -19,8 +19,8 @@ function salvarMaquinas(maquinas) {
 
 // Script para exclusão de registros
 function removerMaquina(id) {
-    const maquinas = carregarDados();
-    const indice = maquinas.findIndex(function (m) {
+    const maquinas = carregarDados(); // Variável que armazena os dados de maquinas.json através da função carregarDados()
+    const indice = maquinas.findIndex(function (m) { // A variável indice vai receber o valor do index do objeto que tiver o id igual ao id inserido como parâmetro
         return m.id === id;
     })
 
