@@ -31,8 +31,8 @@ function adicionarMaquinaComValidacao(novaMaquina) {
 }
 
 adicionarMaquinaComValidacao(
-    {"id": 1, "nome": "Torno", "setor": "Corte", "status": "operacional"}
+    {"id": 4, "nome": "Torno", "setor": "ferramentaria", "status": "operacional"}
 ); // Teste que deve dar erro
 adicionarMaquinaComValidacao(
-    {"id": 4, "nome": "Torno", "setor": "ferramentaria", "status": "operacional"}
+    {"id": 1, "nome": "Guilhotina", "setor": "Corte", "status": "operacional"}
 ); // Teste que deve salvar
