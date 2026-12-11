@@ -17,7 +17,7 @@ function carregarDados() {
         }
         
         return JSON.parse(texto);
-    } catch (erro) {
+    } catch (erro) { // catch é a captura do erro, se houver algum erro no sistema, ao invés de quebrar o código, ele vai para o código do catch
         console.error("Erro critico ao carregar dados: ", erro.message);
         return [];
     }
@@ -26,6 +26,6 @@ function carregarDados() {
 const dados = carregarDados();
 console.log(`Maquinas carregadas com sucesso: ${dados.length}`);
 
-module.exports = {
+module.exports = { // module.exports exporta as funções que quisermos do arquivo. No caso estou importando a função 'carregarDados' para ser utilizada em outros arquivos
     carregarDados
 }
