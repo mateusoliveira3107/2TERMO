@@ -24,7 +24,7 @@ function atualizarMaquina(id, dadosAtualizados) {
         return m.id === id; 
     })
 
-    if (indice === -1) { // Isso valida se é um array, se não tiver, cai nessa condição e retorna falso
+    if (indice === -1) { // Isso valida se o índice recebido pelo findIndex é válido, se não, esse condição é atendida e o código retorna falso
         console.warn(`[AVISO] Maquina com ID ${id} nao foi encontrada.`);
         return false;
     }
