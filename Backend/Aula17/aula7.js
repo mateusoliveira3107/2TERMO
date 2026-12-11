@@ -19,7 +19,7 @@ function salvarMaquinas(maquinas) {
 }
 
 // Ativar a trava de segurança do ID
-function atualizarMaquina(id, dadosAtualizado) {
+function atualizarMaquina(id, dadosAtualizados) {
     const maquinas = carregarDados();
     const indice = maquinas.findIndex((m) => m.id === id);
 
@@ -28,7 +28,25 @@ function atualizarMaquina(id, dadosAtualizado) {
         return false;
     }
     // Trava
-    if (id in dadosAtualizado && dadosAtualizado.id !== id) {
+    if (id in dadosAtualizados && dadosAtualizados.id !== id) {
         console.warn("[SEGURANCA] Tentativa de alterar o ID bloqueda. O ID original foi mantido.");
+        delete dadosAtualizados.id;
     }
+    // Mesclar dados atualizados com antigos
+    maquinas[indice] = {
+        ...maquinas[indice],
+        ...dadosAtualizados
+    }
+
+    salvarMaquinas(maquinas);
+    console.log(`[SUCESSO] Maquina ID ${id} atualizada com sucesso`),
+    maquinas[indice];
+    return true;
 }
+
+console.log("Teste de atualizacao seguro");
+atualizarMaquina(3, {
+    setor: "Estampagem Pesada",
+    status: "manutencao",
+    id: 888
+});
