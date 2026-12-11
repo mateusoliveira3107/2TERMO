@@ -23,7 +23,9 @@ function salvarMaquinas(maquinas) {
 function atualizarStatus(id, novoStatus) {
     const maquinas = carregarDados();
 
-    const maquina = maquinas.find((m) => m.id === id);
+    const maquina = maquinas.find(function(m) {
+        return m.id === id;
+    })
 
     if(!maquina) {
         console.warn(`[AVISO] Maquina com ID ${id} nao foi encontrada`);

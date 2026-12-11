@@ -6,14 +6,18 @@ function gerarRelatorioStatus(maquinas) {
     console.log(`Total de maquinas cadastradas: ${maquinas.length}`);
 
     // // Filtração por status
-    const emManutencao = maquinas.filter((m) => m.status === "manutencao"); // filter serve para agrupar itens com características em comum do array
+    const emManutencao = maquinas.filter(function(m) {
+        return m.status === "manutencao"
+    }); // filter serve para agrupar itens com características em comum do array
     console.log(`Maquinas em manutencao: ${emManutencao.length}`);
 
-    emManutencao.forEach((m) => console.log(` - ID: ${m.id} : ${m.nome}`));
+    emManutencao.forEach(function(m) {
+        return console.log(` - ID: ${m.id} : ${m.nome}`)
+    });
 
     // Filtração por setor
-    const setorUsinagem = maquinas.filter((m) => {
-        m.setor === "Usinagem";
+    const setorUsinagem = maquinas.filter(function(m) {
+        return m.setor === "Usinagem";
     });
     console.log(`Maquinas no setor de Usinagem: ${setorUsinagem.length}`);
 }

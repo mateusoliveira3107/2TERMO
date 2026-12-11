@@ -16,5 +16,11 @@
     "nome": "Braco robotico",
     "setor": "Montagem",
     "status": "manutencao"
+  },
+  {
+    "id": 4,
+    "nome": "Torno",
+    "setor": "ferramentaria",
+    "status": "operacional"
   }
 ]

@@ -1,7 +1,9 @@
 const buscar = require('./aula1')
 
 function buscarPorId(maquinas, id) { // Criando função para receber parâmetros maquinas (array) e id (int)
-    const encontrada = maquinas.find((m) => m.id === id); // arrow function (método simplificado de função)
+    const encontrada = maquinas.find(function(m) {
+        return m.id === id
+    }); // arrow function (método simplificado de função)
     return encontrada ?? null; // ?? é 'ou', se não tiver nada em 'encontrada' será retornado 'null'
 } // retorna a máquina do array maquinas que tem o id buscado na função
 

@@ -15,7 +15,9 @@ function adicionarMaquinaComValidacao(novaMaquina) {
     const maquinas = carregar.carregarDados();
 
     // Verificar se existe o mesmo ID:
-    const idJaExiste = maquinas.some((m) => m.id === novaMaquina.id);
+    const idJaExiste = maquinas.some(function(m) {
+        return m.id === novaMaquina.id
+    });
 
     if (idJaExiste) {
         console.error(`[Erro] Operacao cancelada: Ja existe uma maquina com o ID ${novaMaquina.id}.`);
