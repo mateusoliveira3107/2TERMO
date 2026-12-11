@@ -9,7 +9,7 @@ function carregarDados() {
             console.warn("aviso: 'maquinas.json' não encontrado. Iniciando lista vazia.");
             return [];
         }
-        const texto = fs.readFileSync(CAMINHO_ARQUIVO, 'utf-8');
+        const texto = fs.readFileSync(CAMINHO_ARQUIVO, 'utf-8'); // utf-8 é o modo padrão português brasileiro
 
         // se não tiver texto ela retorna um array vazio
         if (!texto.trim()) { // trim percebe se tem algum espaço e 'corta' eles

@@ -4,7 +4,7 @@ const fs = require('node:fs');
 
 const caminho_arquivo = path.join(__dirname, 'maquinas.json');
 
-function salvarMaquinas(maquinas) {
+function salvarMaquinas(maquinas) { // criando função de receber um array de maquinas, transformar em string formatada e escrever no arquivo maquinas.json, que foi definido anteriormente em 'caminho_arquivo'
     const jsonTexto = JSON.stringify(maquinas, null, 2);
 
     fs.writeFileSync(caminho_arquivo, jsonTexto, 'utf-8');
@@ -19,12 +19,12 @@ function adicionarMaquinaComValidacao(novaMaquina) {
         return m.id === novaMaquina.id
     });
 
-    if (idJaExiste) {
+    if (idJaExiste) { // Caso o ID inserido já exista
         console.error(`[Erro] Operacao cancelada: Ja existe uma maquina com o ID ${novaMaquina.id}.`);
         return false;
     }
 
-    maquinas.push(novaMaquina);
+    maquinas.push(novaMaquina); // Caso passe pelas verificações, a maquina é inserida no array maquinas, e as novas máquinas são salvas no arquivo maquinas.json pela função salvarMaquinas
     salvarMaquinas(maquinas);
     console.log(`[SUCESSO] Maquina ${novaMaquina.nome} adicionada com sucesso!`);
     return true;
@@ -32,7 +32,7 @@ function adicionarMaquinaComValidacao(novaMaquina) {
 
 adicionarMaquinaComValidacao(
     {"id": 1, "nome": "Torno", "setor": "Corte", "status": "operacional"}
-); // Deve dar erro
+); // Teste que deve dar erro
 adicionarMaquinaComValidacao(
     {"id": 4, "nome": "Torno", "setor": "ferramentaria", "status": "operacional"}
-); // Deve salvar
+); // Teste que deve salvar
