@@ -3,7 +3,7 @@ const dados = require("./aula1");
 function gerarRelatorioStatus(maquinas) {
     console.log("=== RELATORIO DO SUPERVISOR ===");
 
-    console.log(`Total de maquinas cadastradas: ${maquinas.length}`);
+    console.log(`Total de maquinas cadastradas: ${maquinas.length}`); // .length mostra o tamanho do array/lista
 
     // // Filtração por status
     const emManutencao = maquinas.filter(function(m) {
@@ -22,6 +22,6 @@ function gerarRelatorioStatus(maquinas) {
     console.log(`Maquinas no setor de Usinagem: ${setorUsinagem.length}`);
 }
 
-const dadosLidos = dados.carregarDados();
-const relatorio = gerarRelatorioStatus(dadosLidos);
+const dadosLidos = dados.carregarDados(); // variável que armazena os dados de maquinas.json
+const relatorio = gerarRelatorioStatus(dadosLidos); // variável que armazena a função gerarRelatorioStatus com parâmetro dadosLidos
 console.log(relatorio);
