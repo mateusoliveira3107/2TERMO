@@ -24,12 +24,12 @@ function atualizarMaquina(id, dadosAtualizados) {
         return m.id === id; 
     })
 
-    if (indice === -1) {
+    if (indice === -1) { // Isso valida se é um array, se não tiver, cai nessa condição e retorna falso
         console.warn(`[AVISO] Maquina com ID ${id} nao foi encontrada.`);
         return false;
     }
     // Trava
-    if (id in dadosAtualizados && dadosAtualizados.id !== id) {
+    if (id in dadosAtualizados && dadosAtualizados.id !== id) { // Se o id estiver nos dadosAtualizados e o id dos dadosAtualizados for diferente do id informado
         console.warn("[SEGURANCA] Tentativa de alterar o ID bloqueda. O ID original foi mantido.");
         delete dadosAtualizados.id;
     }
