@@ -3,7 +3,6 @@ const path = require('node:path');
 
 const lista = path.join(__dirname, 'maquinas.json');
 
-
 function carregarDados() {
     if (!fs.existsSync(lista)) return [];
     
